@@ -1,10 +1,55 @@
 %----------------------------------------------------------------------
-\section*{Approach}
+\section*{Vorgehensweise}
 \label{sec:approach}
 %----------------------------------------------------------------------
 
-The approach section describes the steps planned to achieve the thesis goal and explains which methods and process models will be applied (mandatory).
-It should also address comparable approaches, concepts, or systems that will be examined and evaluated for their transferability to the problem at hand.
-The overall structure and progression of the thesis (the common thread) should be recognizable from this description.
+Zur Erreichung der Forschungsziele wird zunächst eine Literaturrecherche zu den Themen Human-Centered Explainable AI (HCXAI), Zwischenartefakten in der Deepfake-Erkennung sowie dem Messkonzept der Appropriateness of Reliance (AoR) durchgeführt.
+\subsection*{Auswahl des Models}
+Ein wichtiger Aspekt bei der Durchführung ist die Auswahl des Models zur Deepfake-Erkennung.
+Da sich die Arbeit auf den Einfluss von Zwischenartefakten auf Appropriate Reliance und nicht auf den Vergleich verschiedener Detektionsmodelle konzentriert, wird ein modernes multimodales Modell als Fallstudie ausgewählt.
+In bisherigen Forschungen \cite{faiz_towards_2026} wurden bereits einige Deepfake-Erkennungsmodelle untersucht und deren Intermidiate Outputs miteinander verglichen.
+Auf Basis der vorangegangenen Analyse wurde PIA (Phoneme-Temporal and Identity-Dynamic Analysis) als repräsentative Fallstudie ausgewählt.
+Das Modell eignet sich besonders für die vorliegende Arbeit, da es semantisch greifbare und entscheidungsrelevante Zwischenartefakte bereitstellt, die sich für nutzerzentrierte Erklärungen eignen. Konkret bedeutet das:
+\begin{enumerate}
+    \item \textbf {Kategorie-A-Artefakte (Decision-Bearing):}
+    \newline
+    Im Gegensatz zu bspw. MRDF, welches auf Zwischenebene lediglich unbewertete, latente Merkmalsvektoren (Fused Features, Kategorie B) ausgibt, generiert PIA explizite Attention Weights und Logits.
+    Diese Aufmerksamkeitsgewichtungen enthalten bereits direkte, modellgenerierte Bewertungen darüber, welche Audio-Visuellen Abschnitte als manipulativ eingestuft werden. 
+	\item \textbf {Semantische Greifbarkeit (Phonem-Lippen-Abgleich):} 
+    \newline PIA analysiert spezifisch die zeitliche Feinabstimmung zwischen gesprochenen Sprachlauten (Phonemen) und der Bewegung der Lippen (Visemen) sowie dynamische Identitätsverläufe. Dies liefert ein menschlich nachvollziehbares Konzept: Anstelle abstrakter Feature-Maps kann dem Nutzer/LLM ein konkretes Problem vermittelt werden (z. B. „Bei Sekunde 02:14 passt das gesprochene nicht zur Mundöffnung“). 
+\end{enumerate}
+Die Ergebnisse dieser Arbeit beziehen sich primär auf die untersuchte Modellklasse und dienen als erster empirischer Nachweis für das Potenzial modellinterner Zwischenartefakte im Kontext von HCXAI und Deepfake-Erkennung.
+\subsection*{Messen von Appropriate Reliance}
+Ein weiterer wichtiger Aspekt, der im Design der Durchführung der Abschlussarbeit eine zentrale Rolle spielt, ist die Methodik zur Messung von Appropriate Reliance.
+Dabei wird sich stark auf die theoretischen Grundlage und dem Messkonzept von Schemmer et al. \cite{schemmer_appropriate_2023} bezogen.
+Da KI-Modelle in komplexen Domänen fehlerhaft sein können, liegt Appropriate Reliance vor, wenn Nutzende auf einer Fall-zu-Fall-Basis korrekt unterscheiden, wann sie der KI vertrauen und wann sie auf ihr eigenes Urteil vertrauen sollten.
+Performance-basiert ist Appropriate Reliance als das Erreichen einer Komplementären Team-Performance (CTP) definiert, bei der die Genauigkeit des Mensch-KI-Teams höher sein muss als die Einzelleistung des Menschen und der KI jeweils alleine ($P_{H\&AI} > \max(P_H, P_{AI})$).
+Um das zugrundeliegende Vertrauensverhalten diagnostisch zu erfassen, wird das auf dem Judge-Advisor-System (JAS) basierende Appropriateness of Reliance (AoR)-Messmodell genutzt.
+Die Probanden durchlaufen dabei ein zweistufiges Entscheidungsverfahren, bei dem sie die Videos zunächst alleine bewerten und anschließend unter Einsicht der KI-Erklärung erneut entscheiden.
+Nach dem Ausschluss von Bestätigungsfällen (wo Mensch und KI vorab dieselbe Meinung hatten) wird das zweidimensionale AoR-Tupel aus Relative AI Reliance (RAIR) und Relative Self-Reliance (RSR) berechnet.
+RAIR misst dabei den Anteil korrigierter Fehlentscheidungen zu Gunsten korrekter KI-Ratschläge (Aufdeckung von Under-reliance), während RSR den Anteil erfolgreicher Abwehrmechanismen gegenüber fehlerhaften KI-Ratschlägen abbildet (Aufdeckung von Over-reliance).
+	
+\subsection*{Durchführung}
+Auf dieser Basis wird ein prototypisches Web-Interface entwickelt, das das Detektionsmodell PIA einbindet und dessen spezifische Zwischenartefakte verarbeitet.
+Die Vorgehensweise gliedert sich anschließend in die folgenden methodischen Schritte:
 
-\blindtext
+\begin{enumerate}
+    \item \textbf{Studiendesign und Versuchsbedingungen:}
+    \newline Es wird ein kontrolliertes Experiment im Within-Subjects-Design mit $N = 30$ Probanden konzipiert, bei dem alle Teilnehmenden nacheinander drei verschiedene Erklärungsbedingungen durchlaufen.
+    \textbf{Bedingung 1} dient als Kontrollgruppe mit einer Standard-Visualisierung (z.B. statische Attention-Rollout-Heatmap auf Einzelbildebene) in Kombination mit einem generischen LLM-Text, welcher die öffentlich zugänglichen, allgemeinen Informationen über das Modell, ohne Zwischenartefakte, zusammenfasst.
+    \textbf{Bedingung 2} bietet volle Transparenz, indem die tiefen Zwischenartefakte von PIA (z.~B. Phonem-Lippen-Asynchronitäten) sowohl direkt im UI als interaktive multimodale Zeitleiste aufbereitet als auch als Kontext für den begleitenden LLM-Text genutzt werden.
+    \textbf{Bedingung 3} kombiniert die vertraute Standard-Visualisierung aus Bedingung 1 mit einem hochspezifischen LLM-Text aus Bedingung 2.
+    Um systematische Reihenfolge- und Lerneffekte (Order Effects) zu vermeiden, werden die drei Bedingungen über die Versuche hinweg mittels Counterbalancing vollständig rotiert.
+    \item \textbf{Messmodell und Task-Erstellung:} 
+    \newline Die Evaluation basiert auf dem Judge-Advisor-System (JAS) \cite{schemmer_appropriate_2023}.
+    Probanden bewerten insgesamt 9 ausgewählte Testvideos (jeweils 3 Videos pro Erklärungsbedingung) in einem zweistufigen Verfahren: Zuerst eigenständig ohne KI-Hilfe, danach erneut unter Einsicht des KI-Urteils und der jeweiligen Erklärungsform \cite{schemmer_appropriate_2023}.
+    Gemäß den methodischen Vorgaben von Schemmer et al. \cite{schemmer_appropriate_2023} wird ein gezieltes Verhältnis von 6 korrekten und 3 bewusst fehlerhaften KI-Prognosen im Stimulus-Set verankert.
+    Diese definierte Fehlerquote ist notwendig, um ausreichend Diskrepanzfälle zwischen menschlichem Ersturteil und KI-Empfehlung zu erzwingen, was eine statistisch valide Berechnung der Vertrauensmetriken ermöglicht \cite{schemmer_appropriate_2023}.
+    \item \textbf{Durchführung der Nutzerstudie:} 
+    \newline Während der Bearbeitung der Video-Tasks wenden die Teilnehmenden die Think-Aloud-Methode an.
+    Die Versuche werden durch kurze Prä- und Post-Interviews sowie finale Fragebögen begleitet und zur späteren qualitativen Analyse audiovisuell aufgezeichnet.
+    \item \textbf{Datenauswertung:} 
+    \newline Quantitative Daten werden gemäß dem AoR-Framework nach Schemmer et al. \cite{schemmer_appropriate_2023} ausgewertet, indem die Kennzahlen Relative AI Reliance (RAIR) und Relative Self-Reliance (RSR) berechnet werden.
+    Dies wird um die Prüfung ergänzt, ob eine Komplementäre Team-Performance ($P_{H\&AI} > \max(P_H, P_{AI})$) erreicht wurde \cite{schemmer_appropriate_2023}.
+    Abschließend werden die qualitativen Daten aus den Think-Aloud-Protokollen und Interviews ausgewertet, um die tiefere Motivation hinter dem beobachteten Vertrauensverhalten zu erklären.
+\end{enumerate}

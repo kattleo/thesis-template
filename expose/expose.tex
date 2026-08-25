@@ -6,16 +6,17 @@
 \documentclass[
     ieee, % Bibliography style: ieee, wmaainf
     bachelor, % Type of thesis: master, bachelor
-    english % Language: german, english
+    german% Language: german, english
 ]{expose}
 %----------------------------------------------------------------------
 % Meta data section
 %----------------------------------------------------------------------
-\title{My very fancy thesis title}
-\author{Muster Masterstudent}
+\title{Die Wirkung multimodaler Zwischenartefakte auf Appropriate Reliance in der Deepfake-Erkennung}
+\author{Leo Kattenbeck}
 \date{\today}
 %----------------------------------------------------------------------
-\examiner{Prof.\,Dr.\,Max Mustermann}
+\supervisor{Prof.\,Dr.\,Timo Jakobi}
+
 %----------------------------------------------------------------------
 % \company{Example AG} % Optional
 % \supervisor{Dr.\,rer.\,nat.\,Muster Betreuerin} % Optional, multiple supported
@@ -29,23 +30,21 @@
 \maketitle
 \thispagestyle{firstpage}
 \pagestyle{pages}
-\begin{multicols}{2}
 	%----------------------------------------------------------------------
 	% Content
 	%----------------------------------------------------------------------
 	\input{content/1_problem}
 	\input{content/2_goal}
 	\input{content/3_approach}
-	\input{content/4_literature}
+	% \input{content/4_literature}
 	%----------------------------------------------------------------------
 	% Thesis Outline
 	%----------------------------------------------------------------------
-	\input{content/5_outline} % Optional
+	% \input{content/5_outline} % Optional
 	%----------------------------------------------------------------------
 	% References
 	%----------------------------------------------------------------------
 	\makebibliography
-\end{multicols}
 %----------------------------------------------------------------------
 % Timeline % Optional
 %----------------------------------------------------------------------

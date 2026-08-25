@@ -122,7 +122,7 @@
 	% Import German language settings
 	\RequirePackage[english, ngerman]{babel}
 	% Redefine standard names for German
-	\newcommand{\faculty}{Fakult\"{a}t Informatik}
+	\newcommand{\faculty}{Fakult\"{a}t Elektrotechnik Feinwerktechnik Informationstechnik}
 	% Set standard names
 	\ifma \newcommand{\type}{Masterarbeit}
 	\else \ifba \newcommand{\type}{Bachelorarbeit}
@@ -151,7 +151,7 @@
 \fancyhead{}\fancyfoot{}
 % Set diff header & footer for the first page
 \fancypagestyle{firstpage}{
-	\fancyhead[C]{{\footnotesize \faculty\;\ifen at \else an der \fi Technische Hochschule N\"{u}rnberg \ifhasCompany\ifen and \else und \fi \thecompany\fi}}
+	\fancyhead[C]{{\footnotesize \faculty\;\ifen at \else an der \fi Technischen Hochschule N\"{u}rnberg \ifhasCompany\ifen and \else und \fi \thecompany\fi}}
 	\fancyfoot[C]{{\footnotesize \textsc{N\"{u}rnberg \the\year}}}
 }
 % Following pages
@@ -206,9 +206,9 @@
 	\raggedright 
 	\begin{center}
 		{\huge \bfseries \@title}\\[4ex]
-		{\large \@author, Expose for a \type%
+		{\large \@author, Expose für eine \type%
 		\ifhasExaminers, \ifhasMultipleExaminers Examiners\else Examiner\fi: \theexaminers\fi%
-		\ifhasSupervisors, \ifhasMultipleSupervisors Supervisors\else Supervisor\fi: \thesupervisors\fi}\\[8ex]
+		\ifhasSupervisors, \ifhasMultipleSupervisors Betreuer\else Betreuer\fi: \thesupervisors\fi}\\[8ex]
 	\end{center}
 }}
 %----------------------------------------------------------------------

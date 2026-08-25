@@ -1,12 +1,231 @@
-@book{Goodliffe2007,
-  title = {Code Craft: The Practice of Writing Excellent Code},
-  publisher = {No Starch Press},
-  year = {2007},
-  author = {Pete Goodliffe},
-  isbn = {1-59327-119-0},
-  owner = {Stefan},
-  price = {$44.95},
-  timestamp = {2008.12.20},
-  totalpages = {624},
-  url = {http://amazon.com/o/ASIN/1593271190/}
+
+@inproceedings{tariq_prediction_2025,
+	title = {From {Prediction} to {Explanation}: {Multimodal}, {Explainable}, and {Interactive} {Deepfake} {Detection} {Framework} for {Non}-{Expert} {Users}},
+	shorttitle = {From {Prediction} to {Explanation}},
+	url = {http://arxiv.org/abs/2508.07596},
+	doi = {10.1145/3746027.3755786},
+	abstract = {The proliferation of deepfake technologies poses urgent challenges and serious risks to digital integrity, particularly within critical sectors such as forensics, journalism, and the legal system. While existing detection systems have made significant progress in classification accuracy, they typically function as black-box models, offering limited transparency and minimal support for human reasoning. This lack of interpretability hinders their usability in real-world decision-making contexts, especially for non-expert users. In this paper, we present DF-P2E (Deepfake: Prediction to Explanation), a novel multimodal framework that integrates visual, semantic, and narrative layers of explanation to make deepfake detection interpretable and accessible. The framework consists of three modular components: (1) a deepfake classifier with Grad-CAM-based saliency visualisation, (2) a visual captioning module that generates natural language summaries of manipulated regions, and (3) a narrative refinement module that uses a fine-tuned Large Language Model (LLM) to produce context-aware, user-sensitive explanations. We instantiate and evaluate the framework on the DF40 benchmark, the most diverse deepfake dataset to date. Experiments demonstrate that our system achieves competitive detection performance while providing high-quality explanations aligned with Grad-CAM activations. By unifying prediction and explanation in a coherent, human-aligned pipeline, this work offers a scalable approach to interpretable deepfake detection, advancing the broader vision of trustworthy and transparent AI systems in adversarial media environments.},
+	urldate = {2026-06-25},
+	booktitle = {Proceedings of the 33rd {ACM} {International} {Conference} on {Multimedia}},
+	author = {Tariq, Shahroz and Woo, Simon S. and Singh, Priyanka and Irmalasari, Irena and Gupta, Saakshi and Gupta, Dev},
+	month = oct,
+	year = {2025},
+	note = {arXiv:2508.07596 [cs.CV]},
+	keywords = {Computer Science - Computer Vision and Pattern Recognition},
+	pages = {11716--11725},
+	annote = {Comment: 11 pages, 3 tables, 5 figures, accepted for publicaiton in the 33rd ACM International Conference on Multimedia (MM '25), October 27-31, 2025, Dublin, Ireland},
+	file = {Preprint PDF:/Users/leo/Zotero/storage/XY99QVJI/Tariq et al. - 2025 - From Prediction to Explanation Multimodal, Explainable, and Interactive Deepfake Detection Framewor.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/YUIQ8A5L/2508.html:text/html},
+}
+
+@misc{kim_human-centred_2026,
+	address = {Nürnberg},
+	type = {Bachelor-{Thesis}},
+	title = {Human-{Centred} {Explanations} for {Deepfake} {Detection}: {A} comparison between {LLM}-{Generated} {Explanations} and {Visual} {Saliency} {Maps}},
+	abstract = {Manipulated media content is posing increasing risks in high-stakes areas such as politics, education and individual privacy through social engineering. An ongoing race between deepfake generation and detection has influenced development on both sides, yet a fundamental problem still persists: detection systems are black-box classifiers that output a single probability score without explaining their reasoning. This opacity affects user trust and limits the practical usage of these systems for non-expert users, who represent the group most affected by manipulated content. The field of Explainable AI (XAI) has developed methods such as Grad-CAM, LIME and SHAP to make model decisions more interpretable. For users without technical background however, these techniques are difficult to understand. Human-Centred Explainable AI addresses this gap by basing explanation design on user specific needs.},
+	language = {en},
+	author = {Kim, Tatjana},
+	month = jun,
+	year = {2026},
+	annote = {BA von vorheriger Studentin
+},
+	annote = {Zusammenfassung
+
+
+Entscheidungsbegründung fehlt bei Deepfake Detection
+
+
+-{\textgreater} Lösung: XAI-Methoden (GradCAM, LIME, etc.)
+
+
+Problem: Für nichttechnische Nutzer nicht zugänglich
+
+
+-{\textgreater} Lösung: Human-Centered XAI (HCXAI) -{\textgreater} Erklärungen, die auf menschenzentrierten mentalen Modellen und nutzerspezifischen Anforderungen basieren.
+
+
+
+Problemstellung: State-of-the-Art Deepfake-Detektionssysteme agieren meist als Black-Box-Klassifikatoren, die lediglich Wahrscheinlichkeitsscores ausgeben, ohne deren Zustandekommen für Nicht-Experten verständlich zu begründen. Gängige XAI-Methoden (wie Grad-CAM, LIME oder SHAP) sind für Laien ohne technischen Hintergrund schwer interpretierbar.
+Methodik / System-Design: Die Arbeit stellt eine multimodale Erklärungs-Pipeline vor, basierend auf dem MIND-X-Framework. Als Klassifikator dient ein Xception-Netzwerk, das auf dem FaceForensics++ Datensatz evaluiert wurde. Das System kombiniert und vergleicht zwei komplementäre XAI-Ansätze: eine visuelle Grad-CAM-Heatmap und eine mittels LLM (Google Gemini) in natürlicher Sprache generierte Erklärung, die auf den mentalen Modellen von Nutzern zur Deepfake-Wahrnehmung basiert.
+Evaluation \& Ergebnisse: In einer Within-Subject-Nutzerstudie (N=15) wurden beide Erklärungstypen quantitativ (Likert-Skalen) und qualitativ (semi-strukturierte Interviews) evaluiert. Die Ergebnisse zeigen eine konsistente Präferenz für die LLM-basierten Texterklärungen, da reine Heatmaps ohne Kontext schwer zu deuten sind. Als zentrales qualitatives Ergebnis ging der starke Wunsch der Probanden hervor, zukünftig beide Erklärungstypen in Kombination zu nutzen.
+
+FaceForensics++
+Weit verbreitete, wissenschaftliche Datenbank und ein Standard-Benchmark-Testsystem für die Erkennung von manipulierten Gesichtsbildern und Videos (Deepfakes)
+},
+	file = {PDF:/Users/leo/Zotero/storage/F2PVA3D2/Kim - 2026 - Human-Centred Explanations for Deepfake Detection A comparison between LLM-Generated Explanations a.pdf:application/pdf},
+}
+
+@misc{faiz_towards_2026,
+	title = {Towards {Embedding} {Human}-{Centered} {Explainable} {AI} in {Deepfake} {Detection} {Pipelines} - {A} {Review} of {Intermediate} {Outputs} in {Contemporary} {Deepfake} {Detection} {Algorithms}},
+	author = {Faiz, Samim},
+	year = {2026},
+	annote = {Paper von Jakobi
+},
+	annote = {Zusammenfassung
+
+GitHub Repos auf S. 9
+
+1. Kernproblem und Zielsetzung
+Die Verbreitung von Deepfakes stellt eine erhebliche Bedrohung für das Vertrauen der Öffentlichkeit, die Sicherheit und die Integrität von Informationen dar. Obwohl automatisierte Erkennungssysteme (Deepfake-Detektoren) immer präziser auf Testdatensätzen werden, versagen sie in der realen Praxis (z. B. bei starker Komprimierung oder unbekannten Generierungsmethoden) oft. Eine rein algorithmische Erkennung reicht daher nicht aus; es wird eine effektive Zusammenarbeit zwischen Mensch und KI benötigt.
+Das Problem aktueller KI-Detektoren ist jedoch ihre Undurchsichtigkeit (Black-Box-Problem): Sie liefern meist nur einen finalen Wahrscheinlichkeitswert (z. B. „80 \% Fake“) oder grobe visuelle Heatmaps (wie Grad-CAM). Die Autoren untersuchen daher, welche internen Zwischenergebnisse (Intermediate Outputs), die während der Berechnungen einer KI ohnehin entstehen, genutzt werden können, um menschlichen Entscheidern (wie Journalisten oder Forensikern) nachvollziehbarere Beweise zu liefern.
+2. Methodik
+Die Studie ist explorativ und deskriptiv. Die Autoren haben 28 Open-Source-Codebasen etablierter und aktueller KI-Detektoren analysiert und diese im Code aufgerufen. Sie untersuchten dabei drei Hauptarchitekturen:
+
+
+CNN-basierte (Convolutional Neural Networks) Modelle
+
+
+Transformer-basierte Modelle
+
+
+Hybride Ansätze
+
+
+Die Autoren bewerten nicht die Erkennungsleistung der Modelle, sondern rein die Struktur und Existenz der internen Signale.
+3. Zentrale Erkenntnisse
+Das Papier zeigt, dass fast alle 28 untersuchten Detektoren einer ähnlichen vierstufigen Pipeline folgen: (i) Vorverarbeitung, (ii) Merkmalsextraktion, (iii) Verarbeitung/Aggregation der Zwischenergebnisse und (iv) finale Klassifizierung.
+Dabei wurden die gefundenen Zwischenergebnisse in drei Kategorien (Evidenzstatus) eingeteilt:
+
+
+Kategorie A: Entscheidungsrelevante Ausgaben (Decision-bearing): Signale, die bereits ein lokales Teilurteil über die Echtheit enthalten (z. B. die Wahrscheinlichkeit eines Augenzwinkerns, lokale Fake-Scores für Gesichtsabschnitte).
+
+
+Kategorie B: Urteilsfähige Ausgaben (Judgment-capable): Semantisch bedeutsame Daten, die visuell interpretierbar sind, aber noch kein echtes Authentizitätsurteil enthalten (z. B. extrahierte Frequenzbänder, Gesichts-Landmarks oder Audio-Video-Vektoren).
+
+
+Kategorie C: Nicht-evidentielle Ausgaben: Rein technische Berechnungszustände (z. B. Trainings-Logs, Modell-Checkpoints).
+
+
+Darüber hinaus identifizierten die Autoren vier wiederkehrende Cluster von entscheidungsrelevanten Zwischenergebnissen (Kategorie A) über die verschiedenen Modelle hinweg:
+
+
+Skalare Entscheidungswerte: Einzelne Zahlenwerte für die Manipulationswahrscheinlichkeit auf Frame- oder Gesichtsebene.
+
+
+Temporale Entscheidungssequenzen: Zeitlich geordnete Abfolgen von Werten, die zeigen, wann im Video Unstimmigkeiten auftreten (wichtig bei biologischen Mustern wie Blinken).
+
+
+Räumliche Entscheidungskarten: Zweidimensionale Masken, die visuell genau zeigen, wo im Bild eine Manipulation vermutet wird (z. B. Blending-Kanten bei Gesichts-Swaps).
+
+
+Strukturierte Entscheidungsvektoren: Mehrdimensionale Vektoren (z. B. Kapsel-Netzwerke), die verschiedene Aspekte der KI-Entscheidung parallel festhalten, bevor sie zusammengefasst werden.
+
+
+4. Das Hauptproblem: Die Kluft zur Praxis
+Die Autoren stellen fest, dass das Potenzial dieser reichen internen Signale derzeit ungenutzt bleibt:
+
+
+Keine Standardisierung: Es gibt keinerlei einheitliche Schemata oder Schnittstellen. Jedes Modell benennt und strukturiert seine Zwischenergebnisse völlig unterschiedlich (z. B. Verwirrung durch Begriffe wie „feature maps“, „attention“, „traces“).
+
+
+Reine Modellzentrierung: Die Signale sind für die interne Optimierung der KI gebaut, nicht für den Menschen. Es fehlt eine Übersetzungsebene, die diese Daten für Endnutzer verständlich aufbereitet.
+
+
+Risiko der „Scheintransparenz“ (False Transparency): Das bloße Anzeigen von Zwischenergebnissen (wie Aufmerksamkeitskarten) führt nicht automatisch zu echtem Verständnis. Es besteht das Risiko, dass Nutzer blind darauf vertrauen, obwohl visuelle Karten oft nur Korrelationen der KI und keine kausalen Beweise für Manipulationen darstellen.
+
+
+5. Fazit und Ausblick
+Das Dokument plädiert dafür, Deepfake-Detektoren in Zukunft nicht mehr als starre Black-Boxes zu betrachten, sondern als Beweismittel-generierende Pipelines. Für die Praxis fordern die Autoren die Entwicklung von standardisierten Schnittstellen und menschenzentrierten Benutzeroberflächen. Diese sollten es menschlichen Prüfern erlauben, flexibel zwischen globalen Scores, zeitlichen Abläufen und räumlichen Analysen zu wechseln, um das Vertrauen in die KI-Urteile besser kalibrieren zu können.
+},
+	file = {PDF:/Users/leo/Zotero/storage/DMH4MNXX/Faiz - 2026 - Towards Embedding Human-Centered Explainable AI in Deepfake Detection Pipelines - A Review of Interm.pdf:application/pdf},
+}
+
+@misc{chollet_xception_2017,
+	title = {Xception: {Deep} {Learning} with {Depthwise} {Separable} {Convolutions}},
+	shorttitle = {Xception},
+	url = {http://arxiv.org/abs/1610.02357},
+	doi = {10.48550/arXiv.1610.02357},
+	abstract = {We present an interpretation of Inception modules in convolutional neural networks as being an intermediate step in-between regular convolution and the depthwise separable convolution operation (a depthwise convolution followed by a pointwise convolution). In this light, a depthwise separable convolution can be understood as an Inception module with a maximally large number of towers. This observation leads us to propose a novel deep convolutional neural network architecture inspired by Inception, where Inception modules have been replaced with depthwise separable convolutions. We show that this architecture, dubbed Xception, slightly outperforms Inception V3 on the ImageNet dataset (which Inception V3 was designed for), and significantly outperforms Inception V3 on a larger image classification dataset comprising 350 million images and 17,000 classes. Since the Xception architecture has the same number of parameters as Inception V3, the performance gains are not due to increased capacity but rather to a more efficient use of model parameters.},
+	urldate = {2026-07-09},
+	publisher = {arXiv},
+	author = {Chollet, François},
+	month = apr,
+	year = {2017},
+	note = {arXiv:1610.02357 [cs.CV]},
+	keywords = {Computer Science - Computer Vision and Pattern Recognition},
+	file = {Preprint PDF:/Users/leo/Zotero/storage/4DTA6KQ3/Chollet - 2017 - Xception Deep Learning with Depthwise Separable Convolutions.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/2RHZ3SCQ/1610.html:text/html},
+}
+
+@inproceedings{schemmer_appropriate_2023,
+	address = {Sydney NSW Australia},
+	title = {Appropriate {Reliance} on {AI} {Advice}: {Conceptualization} and the {Effect} of {Explanations}},
+	isbn = {979-8-4007-0106-1},
+	shorttitle = {Appropriate {Reliance} on {AI} {Advice}},
+	url = {https://dl.acm.org/doi/10.1145/3581641.3584066},
+	doi = {10.1145/3581641.3584066},
+	language = {en},
+	urldate = {2026-07-19},
+	booktitle = {Proceedings of the 28th {International} {Conference} on {Intelligent} {User} {Interfaces}},
+	publisher = {ACM},
+	author = {Schemmer, Max and Kuehl, Niklas and Benz, Carina and Bartos, Andrea and Satzger, Gerhard},
+	month = mar,
+	year = {2023},
+	pages = {410--422},
+	annote = {Zusammenfassung
+
+Die letzten Jahre war es Ziel, das Vertrauen in KI bei Entscheidungen zu maximieren
+Neue Research argumentiert, dass das KI nicht maximal ausnutzt, weil:
+
+
+KI wird mehr für komplexe Aufgaben verwendet, wo sie keine Perfekten Aussagen tätigen kann
+
+
+Mensch und KI-Berater haben immer mehr das gleiche Ziel (statt vorher bspw. financial advisor vs. Kunden) -{\textgreater} “Honest Explainability” eher mgl.
+
+
+Complementary Team Performance -{\textgreater} Performance von Mensch und KI steigt (statt nur von KI wenn Mensch KI blind vertraut)
+
+
+-{\textgreater} Menschen sollten in der Lage sein einzuschätzen, wann sie der KI Vertrauen können und wann nicht -{\textgreater} Angemessenes Vertrauen
+Wie misst man Appropriate Reliance?
+Derzeitige Literatur hat keine feste Messmethode (entweder binär oder Grad an Vertrauen)
+-{\textgreater} Paper stellt zweidimensionale Metrik vor -{\textgreater} Appropriateness of Reliance (“Angemessenheit des Vertrauens”)
+Sich korrekterweise über AI Advise hinwegsetzen -{\textgreater} Self Reliance
+Korrekterweise AI Advise annehmen -{\textgreater} AI Reliance
+Wie beeinflussen Erklärungen AR?
+Literatur ist sich uneinig (manchmal verbessern sie sie, manchmal nicht (blindes Vertrauen))
+-{\textgreater} Paper macht Hypothese, dass Erklärungen nicht nur die verfügbare Information, sondern auch das Vertrauen in sich selbst und in KI beeinflusst
+
+
+},
+	file = {Eingereichte Version:/Users/leo/Zotero/storage/CH372N2E/Schemmer et al. - 2023 - Appropriate Reliance on AI Advice Conceptualization and the Effect of Explanations.pdf:application/pdf},
+}
+
+@article{dwivedi_explainable_2023,
+	title = {Explainable {AI} ({XAI}): {Core} {Ideas}, {Techniques}, and {Solutions}},
+	volume = {55},
+	issn = {0360-0300, 1557-7341},
+	shorttitle = {Explainable {AI} ({XAI})},
+	url = {https://dl.acm.org/doi/10.1145/3561048},
+	doi = {10.1145/3561048},
+	abstract = {As our dependence on intelligent machines continues to grow, so does the demand for more transparent and interpretable models. In addition, the ability to explain the model generally is now the gold standard for building trust and deployment of artificial intelligence systems in critical domains. Explainable artificial intelligence (XAI) aims to provide a suite of machine learning techniques that enable human users to understand, appropriately trust, and produce more explainable models. Selecting an appropriate approach for building an XAI-enabled application requires a clear understanding of the core ideas within XAI and the associated programming frameworks. We survey state-of-the-art programming techniques for XAI and present the different phases of XAI in a typical machine learning development process. We classify the various XAI approaches and, using this taxonomy, discuss the key differences among the existing XAI techniques. Furthermore, concrete examples are used to describe these techniques that are mapped to programming frameworks and software toolkits. It is the intention that this survey will help stakeholders in selecting the appropriate approaches, programming frameworks, and software toolkits by comparing them through the lens of the presented taxonomy.},
+	language = {en},
+	number = {9},
+	urldate = {2026-08-12},
+	journal = {ACM Computing Surveys},
+	author = {Dwivedi, Rudresh and Dave, Devam and Naik, Het and Singhal, Smiti and Omer, Rana and Patel, Pankesh and Qian, Bin and Wen, Zhenyu and Shah, Tejal and Morgan, Graham and Ranjan, Rajiv},
+	month = sep,
+	year = {2023},
+	pages = {1--33},
+	annote = {Notizen
+
+},
+	file = {Eingereichte Version:/Users/leo/Zotero/storage/CGWR33NG/Dwivedi et al. - 2023 - Explainable AI (XAI) Core Ideas, Techniques, and Solutions.pdf:application/pdf},
+}
+
+@article{mansoor_explainable_2025,
+	title = {Explainable {AI} for {DeepFake} {Detection}},
+	volume = {15},
+	issn = {2076-3417},
+	url = {https://www.mdpi.com/2076-3417/15/2/725},
+	doi = {10.3390/app15020725},
+	abstract = {The surge in technological advancements has resulted in concerns over its misuse in politics and entertainment, making reliable detection methods essential. This study introduces a deepfake detection technique that enhances interpretability using the network dissection algorithm. This research consists of two stages: (1) detection of forged images using advanced convolutional neural networks such as ResNet-50, Inception V3, and VGG-16, and (2) applying the network dissection algorithm to understand the models’ internal decision-making processes. The CNNs’ performance is evaluated through F1-scores ranging from 0.8 to 0.9, demonstrating their effectiveness. By analyzing the facial features learned by the models, this study provides explainable results for classifying images as real or fake. This interpretability is crucial in understanding how deepfake detection models operate. Although numerous detection models exist, they often lack transparency in their decision-making processes. This research fills that gap by offering insights into how these models distinguish real from manipulated images. The findings highlight the importance of interpretability in deep neural networks, providing a better understanding of their hierarchical structures and decision processes.},
+	language = {en},
+	number = {2},
+	urldate = {2026-08-12},
+	journal = {Applied Sciences},
+	author = {Mansoor, Nazneen and Iliev, Alexander I.},
+	month = jan,
+	year = {2025},
+	pages = {725},
+	file = {PDF:/Users/leo/Zotero/storage/I9MX77UV/Mansoor und Iliev - 2025 - Explainable AI for DeepFake Detection.pdf:application/pdf},
 }
