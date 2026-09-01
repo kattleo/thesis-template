@@ -52,6 +52,7 @@
 %----------------------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage{setspace}
+\onehalfspacing % 1.5 Zeilenabstand
 \RequirePackage{float}
 \RequirePackage{url}
 \RequirePackage[final]{graphicx}
@@ -175,7 +176,7 @@
 	% Import German language settings
 	\RequirePackage[english, ngerman]{babel}
 	% Redefine standard names for German
-	\newcommand{\faculty}{Fakult\"{a}t Informatik}
+	\newcommand{\faculty}{Fakult\"{a}t Elektrotechnik Feinwerktechnik Informationstechnik}
 	\newcommand{\studentidname}{Matrikelnummer}
 	% Set standard names
 	\ifma \newcommand{\type}{Masterarbeit}
@@ -302,7 +303,7 @@
 		\centering
 		\ifsinglepage
 			\footnotesize
-			\faculty\;\ifen at \else an der \fi Technische Hochschule N\"{u}rnberg\\[2ex]
+			\faculty\;\ifen at \else an der \fi Technischen Hochschule N\"{u}rnberg\\[2ex]
 			\normalsize
 			\vspace*{8ex}
 		\else

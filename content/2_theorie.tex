@@ -1,0 +1,137 @@
+%----------------------------------------------------------------------
+\chapter{Theorie}
+\label{ch:theory}
+%----------------------------------------------------------------------
+
+\section{Deepfakes}
+\label{sec:deepfakes}
+
+Ein Deepfake bezeichnet einen durch ein künstliches neuronales Netz erzeugten Medieninhalt, der von einem menschlichen Betrachter als authentisch wahrgenommen wird \cite{mirsky_creation_2022}.
+Der Begriff setzt sich aus den Wörtern „Deep Learning“ und „Fake“ zusammen und verweist damit unmittelbar auf den zugrunde liegenden technischen Entstehungsprozess \cite{mirsky_creation_2022}.
+Technisch beruht die Erzeugung meist auf \glspl{gan}, bei denen ein Generator realistisch wirkende Inhalte erzeugt und ein Diskriminator versucht, diese von echten Inhalten zu unterscheiden, wodurch sich die Qualität der Fälschungen iterativ verbessert \cite{chesney_bobby_citron_danielle_deep_2019, westerlund_emergence_2019}.
+
+\subsection{Deepfake Generierung}
+\label{subsec:deepfake-generierung}
+
+Mirsky und Lee unterscheiden bei Deepfakes des menschlichen Gesichts und Körpers vier grundlegende Kategorien \cite{mirsky_creation_2022}:
+
+\begin{enumerate}
+    \item \textbf{Reenactment.} Ausdruck, Mundbewegung, Blick oder Körperhaltung einer Zielperson werden durch eine Quellperson gesteuert. Besonders relevant für diese Arbeit ist das sogenannte Mouth Reenactment (Dubbing), bei dem die Mundbewegung audiogesteuert erfolgt und gezielt die zeitliche Synchronität zwischen gesprochener Sprache und Lippenbewegung manipuliert wird. Da es sich bei der Deepfake-Forschung um ein noch junges Feld ohne einheitliche Nomenklatur handelt, wird dieser Subtyp in Teilen der Literatur auch als eigenständige Kategorie unter der Bezeichnung „Talking Face Generation“ geführt \cite{pei_deepfake_2026}.
+    \item \textbf{Replacement.} Der Inhalt einer Zielperson wird vollständig durch den einer Quellperson ersetzt, wobei deren Identität erhalten bleibt, wie beim bekannten „Face Swap“.
+    \item \textbf{Editing.} Einzelne Attribute einer Zielperson, etwa Kleidung, Alter oder Gesichtsbehaarung, werden verändert.
+    \item \textbf{Synthesis.} Es wird eine gänzlich neue, nicht real existierende Identität erzeugt.
+\end{enumerate}
+
+Da Reenactment- und Replacement-Verfahren einem Angreifer die direkte Kontrolle über die Identität einer realen Person ermöglichen, gelten sie als die gesellschaftlich relevantesten und am stärksten erforschten Kategorien \cite{mirsky_creation_2022}.
+
+\subsection{Deepfake Erkennung}
+\label{subsec:deepfake-erkennung}
+
+Zur Erkennung von Deepfakes lassen sich mehrere methodische Ansätze unterscheiden \cite{mirsky_creation_2022, al-khazraji_impact_2023}:
+
+\begin{enumerate}
+    \item \textbf{Räumliche (spatial) Artefakte.} Sichtbare Übergänge an Bildgrenzen generierter Inhalte, Inkonsistenzen zum umgebenden Kontext sowie forensisch nachweisbare Spuren des generativen Modells, etwa charakteristische Frequenzmuster \cite{mirsky_creation_2022}.
+    \item \textbf{Zeitliche (temporal) Artefakte.} Unnatürliches Verhalten, physiologische Auffälligkeiten wie unregelmäßiges Blinzeln sowie Inkonsistenzen in der Synchronität zwischen Ton und Bild. Von besonderer Relevanz für diese Arbeit ist dabei die Überprüfung der zeitlichen Übereinstimmung zwischen gesprochenen Phonemen und den dazugehörigen Visemen \cite{mirsky_creation_2022}.
+    \item \textbf{KI-basierte, ungerichtete Verfahren.} Neuronale Netze werden als Klassifikatoren oder Anomalieerkenner trainiert und extrahieren relevante Merkmale eigenständig aus den Trainingsdaten, ohne gezielt nach vordefinierten Artefakten zu suchen \cite{mirsky_creation_2022, al-khazraji_impact_2023}.
+    \item \textbf{Multimodale Ansätze.} Durch die Kombination visueller und auditiver Modalitäten, etwa mittels Gesichts- und Stimmerkennung, lässt sich die Genauigkeit der Erkennung gegenüber unimodalen Verfahren weiter erhöhen \cite{al-khazraji_impact_2023}.
+\end{enumerate}
+
+Allen genannten Ansätzen ist jedoch gemein, dass sie primär einen binären oder skalaren Klassifikationswert liefern, ohne den Nutzenden nachvollziehbar zu erklären, welche konkreten Hinweise zu dieser Einschätzung geführt haben.
+
+
+\section{Explainable Artificial Intelligence (XAI)}
+\label{sec:xai}
+
+\gls{xai} bezeichnet ein Forschungsfeld, das Methoden bereitstellt, um die Entscheidungen von maschinellen Lernmodellen für menschliche Anwendende nachvollziehbar zu machen \cite{dwivedi_explainable_2023}.
+Dwivedi et al. schlagen zur Einordnung der verschiedenen Erklärungsansätze eine Taxonomie entlang dreier Dimensionen vor \cite{dwivedi_explainable_2023}.
+Erstens wird zwischen White-Box- und Black-Box-Modellen unterschieden, je nachdem, ob die interne Modellstruktur für die Erklärung direkt zugänglich ist oder ob das Modell ausschließlich über sein Ein- und Ausgabeverhalten interpretiert werden kann.
+Zweitens erfolgt eine Unterscheidung zwischen modellspezifischen Verfahren, die auf eine bestimmte Modellarchitektur zugeschnitten sind, und modellagnostischen Verfahren, die unabhängig von der zugrunde liegenden Architektur anwendbar sind.
+Drittens wird zwischen globalen Erklärungen, die das gesamte Modellverhalten beschreiben, und lokalen Erklärungen unterschieden, die sich auf eine einzelne Vorhersage beziehen.
+Darüber hinaus unterscheiden Dwivedi et al. zwischen zwei Phasen, in denen \gls{xai} im maschinellen Lernprozess zum Einsatz kommt \cite{dwivedi_explainable_2023}.
+Die Understanding Phase dient Entwickelnden dazu, das Modell vor dessen Einsatz zu debuggen, relevante Merkmale zu identifizieren und Verzerrungen in den Trainingsdaten aufzudecken.
+Die Explaining Phase setzt hingegen erst nach dem Einsatz des Modells an und liefert Endnutzenden nachvollziehbare, für Entscheidungen nutzbare Erklärungen zu konkreten Modellvorhersagen.
+Da sich die vorliegende Arbeit mit der Unterstützung von Endnutzenden bei der Beurteilung von Videosequenzen befasst, liegt der Fokus auf der Explaining Phase.
+Insbesondere im Kontext der Deepfake-Erkennung gewinnt \gls{xai} zunehmend an Bedeutung, da die eingesetzten Detektionsmodelle in der Regel als Black-Box-Klassifikatoren operieren und ihre Interpretierbarkeit unmittelbaren Einfluss auf das Vertrauen und die praktische Nutzbarkeit der Systeme hat \cite{mansoor_explainable_2025}.
+
+Zur Veranschaulichung, wie sich die genannte Taxonomie in der Praxis niederschlägt, haben sich im Kontext der Deepfake-Erkennung insbesondere folgende Erklärungstechniken etabliert \cite{momin_explainable_2025}:
+
+\begin{itemize}
+    \item \textbf{Grad-CAM.} Nutzt die Gradienten einer Zielklasse, um die für die Klassifikation relevantesten Bildregionen als Heatmap zu visualisieren; ein modellspezifisches, lokales Verfahren, das insbesondere bei Convolutional Neural Networks verbreitet ist.
+    \item \textbf{LIME.} Approximiert das Verhalten eines Modells lokal um eine einzelne Instanz, indem Teile der Eingabe gezielt verändert (perturbiert) und deren Einfluss auf die Vorhersage gemessen werden; modellagnostisch und lokal.
+    \item \textbf{SHAP.} Weist jedem Eingabemerkmal, etwa einzelnen Pixeln oder Frames, auf Basis der Shapley-Werte aus der kooperativen Spieltheorie einen quantifizierbaren Beitrag zur Modellentscheidung zu.
+    \item \textbf{LRP.} Propagiert Relevanzwerte vom Modelloutput rückwärts durch die einzelnen Netzwerkschichten bis zur Eingabe und identifiziert so die für die Entscheidung ausschlaggebenden Merkmale.
+    \item \textbf{Saliency Maps.} Heben die Eingabebereiche visuell hervor, die den größten Einfluss auf die Modellvorhersage haben, und dienen häufig als Oberbegriff für gradientenbasierte Visualisierungsverfahren wie Grad-CAM.
+    \item \textbf{Anchors.} Erzeugen menschenverständliche Wenn-Dann-Regeln, die hinreichende Bedingungen für eine bestimmte Modellvorhersage angeben, etwa das Vorliegen einer spezifischen Gesichtsasymmetrie als Indikator für eine Fälschung.
+\end{itemize}
+
+Diese Verfahren unterscheiden sich in ihrem zugrunde liegenden Funktionsprinzip: Während Grad-CAM und Saliency Maps auf Gradienteninformationen basieren, beruhen LIME und Anchors auf der gezielten Perturbation der Eingabedaten, wohingegen SHAP und LRP die Beiträge einzelner Merkmale beziehungsweise Netzwerkschichten direkt quantifizieren \cite{momin_explainable_2025}.
+
+\section{Human-Centered Explainable Artificial Intelligence (HCXAI)}
+\label{sec:hcxai}
+
+Die Forschung im Bereich \gls{hcxai} argumentiert, dass technisch korrekte Erklärungen allein nicht ausreichen, sondern an den mentalen Modellen und Bedürfnissen der jeweiligen Zielgruppe ausgerichtet sein müssen \cite{ehsan_human-centered_2022}.
+Ehsan et al. schlagen hierfür vier zentrale Leitfragen vor \cite{ehsan_human-centered_2022}:
+
+\begin{enumerate}
+    \item \textbf{Who.} Die Zielgruppe der Erklärung, da etwa Data Scientists und Endnutzende unterschiedliche Erklärungsbedürfnisse haben.
+    \item \textbf{Why.} Das Ziel der Erklärung, wobei der Aufbau generischen Vertrauens einen anderen Ansatz erfordert als die Befähigung zu einer fallabhängigen, situativ angemessenen Vertrauensentscheidung. Für diese Arbeit ist diese Dimension besonders relevant, da nicht generisches Vertrauen, sondern \gls{ar} (siehe \ref{sec:erklaerungsmethoden-evaluieren}) das Ziel ist.
+    \item \textbf{Where.} Der Einsatzkontext, der sich etwa zwischen medizinischen und unterhaltungsbezogenen Anwendungen deutlich unterscheidet.
+    \item \textbf{When.} Der Zeitpunkt der Erklärungsgenerierung und dessen Einfluss auf Design und Nutzbarkeit.
+\end{enumerate}
+
+Zur Konkretisierung, welche Eigenschaften eine Erklärung dafür konkret erfüllen muss, identifizieren Lim et al. drei Dimensionen effektiver Erklärungen \cite{lim_why_2009}:
+
+\begin{enumerate}
+    \item \textbf{Why.} Macht die der Entscheidung zugrunde liegende Logik explizit.
+    \item \textbf{Why not.} Erläutert, warum eine alternative Entscheidung nicht getroffen wurde.
+    \item \textbf{How to.} Zeigt, unter welchen Bedingungen ein abweichendes Ergebnis erzielt worden wäre.
+\end{enumerate}
+
+Von diesen drei Dimensionen erwiesen sich Why und Why-not als am wirkungsvollsten, da sie Nutzende am besten dabei unterstützten, zutreffende mentale Modelle aufzubauen und Fehlentscheidungen des Modells zu identifizieren \cite{lim_why_2009} — eine zentrale Voraussetzung für \gls{ar}.
+
+Dass gängige Erklärungsansätze diese Anforderungen bislang nur unzureichend erfüllen, zeigt die Vorgängerarbeit von Kim: Trotz klarer Präferenz für textuelle Erklärungen äußerten die Probandinnen und Probanden unaufgefordert den Wunsch nach einer Kombination aus visueller und sprachlicher Erklärung \cite{kim_human-centred_2026}.
+Dies deutet darauf hin, dass eine einzelne Erklärungsmodalität die relevanten Informationen häufig nicht vollständig abbildet, und motiviert den Ansatz dieser Arbeit, Nutzenden zusätzliche, aus dem Detektionsmodell PIA extrahierte Zwischenartefakte zugänglich zu machen.
+Wie sich der Effekt einer solchen Erklärung auf das tatsächliche Vertrauensverhalten von Nutzenden messen lässt, wird im nachfolgenden Abschnitt dargelegt.
+
+\section{Erklärungsmethoden Evaluieren}
+\label{sec:erklaerungsmethoden-evaluieren}
+
+Eine naheliegende Annahme in der \gls{xai}-Forschung ist, dass Erklärungen die Leistung von Mensch-KI-Teams automatisch verbessern, indem sie Nutzenden helfen, korrekte KI-Empfehlungen zu übernehmen und fehlerhafte zurückzuweisen.
+Empirisch ist dieser Zusammenhang jedoch keineswegs gesichert: Bansal et al. zeigen in einer kontrollierten Studie, dass die Bereitstellung von Erklärungen nicht zu besserer Team-Performance führte, sondern in erster Linie die Wahrscheinlichkeit erhöhte, dass Menschen eine KI-Empfehlung übernahmen, unabhängig davon, ob diese korrekt war \cite{bansal_does_2021}.
+Erklärungen können folglich ebenso gut zu blindem Vertrauen (Over-Reliance) beitragen, wie sie helfen können, situativ angemessene Entscheidungen zu treffen.
+Dieser Befund macht deutlich, dass gängige Bewertungsgrößen wie Nutzerpräferenz, wahrgenommenes Vertrauen oder reine Genauigkeit nicht ausreichen, um die Wirkung einer Erklärung auf das tatsächliche Entscheidungsverhalten zu erfassen, und motiviert ein differenzierteres Messkonzept.
+
+\subsection{Complementary Team Performance}
+
+Als Zielgröße für ein gelungenes Zusammenspiel von Mensch und KI schlagen Bansal et al. das Konzept der \gls{ctp} vor \cite{bansal_does_2021}.
+\gls{ctp} liegt vor, wenn die Genauigkeit des Mensch-KI-Teams höher ist als die jeweilige Einzelleistung von Mensch und KI:
+\begin{equation}
+    P_{H\&AI} > \max(P_H, P_{AI})
+\end{equation}
+Diese Bedingung ist strenger als eine bloße Verbesserung gegenüber der menschlichen Einzelleistung, da sie explizit ausschließt, dass ein Team lediglich die Leistung der stärkeren Partei (in der Regel der KI) reproduziert, weil der Mensch deren Empfehlungen unreflektiert übernimmt.
+Schemmer et al. greifen dieses Konzept auf und betten es in ein umfassenderes Framework zur Konzeptualisierung und Messung von \gls{ar} ein \cite{schemmer_appropriate_2023}.
+
+\subsection{Appropriate Reliance und das Appropriateness of Reliance-Messmodell}
+
+Da KI-Modelle insbesondere in komplexen Domänen fehlerhaft sein können, müssen Nutzende auf einer Fall-zu-Fall-Basis korrekt unterscheiden, wann sie der KI vertrauen und wann sie auf ihr eigenes Urteil vertrauen sollten.
+Je nachdem, wie diese Unterscheidung ausfällt, lassen sich drei Fälle unterscheiden \cite{schemmer_appropriate_2023}:
+
+\begin{itemize}
+    \item \textbf{Under-Reliance.} Eine korrekte KI-Empfehlung wird zugunsten des eigenen, fehlerhaften Urteils unbegründet abgelehnt.
+    \item \textbf{Over-Reliance.} Eine fehlerhafte KI-Empfehlung wird unreflektiert übernommen, obwohl das eigene Urteil korrekt gewesen wäre.
+    \item \textbf{Appropriate Reliance (\gls{ar}).} Weder Under- noch Over-Reliance liegt vor: Nutzende folgen der KI weder blind noch lehnen sie deren Empfehlung unbegründet ab, sondern entscheiden situativ angemessen zwischen KI-Empfehlung und eigenem Urteil.
+\end{itemize}
+
+Da in der bisherigen Literatur kein einheitliches Messverfahren für dieses Konstrukt existierte, entwickeln Schemmer et al. das auf dem \gls{jas} basierende \gls{aor} Messmodell \cite{schemmer_appropriate_2023}.
+Im \gls{jas} durchlaufen Probandinnen und Probanden ein zweistufiges Entscheidungsverfahren: Zunächst bewerten sie einen Fall eigenständig ohne KI-Unterstützung, anschließend erneut unter Einsicht der KI-Empfehlung und einer zugehörigen Erklärung.
+Fälle, in denen Mensch und KI bereits vor Einsicht der Erklärung übereinstimmten, werden von der Analyse ausgeschlossen, da sich an ihnen keine Vertrauensentscheidung beobachten lässt.
+Aus den verbleibenden Diskrepanzfällen berechnet sich das zweidimensionale AoR-Tupel:
+\begin{itemize}
+    \item \textbf{\gls{rair}.} Der Anteil der Fälle, in denen eine ursprünglich falsche menschliche Einschätzung zugunsten einer korrekten KI-Empfehlung revidiert wird. RAIR deckt somit auf, in welchem Ausmaß Under-Reliance überwunden wird.
+    \item \textbf{\gls{rsr}.} Der Anteil der Fälle, in denen eine korrekte menschliche Einschätzung gegenüber einer fehlerhaften KI-Empfehlung standhaft beibehalten wird. RSR deckt somit auf, in welchem Ausmaß Over-Reliance vermieden wird.
+\end{itemize}
+\gls{ar} ist folglich kein eindimensionales, sondern ein zweidimensionales Konstrukt: Eine hohe Übernahmequote allein ist nicht mit angemessenem Vertrauen gleichzusetzen, sondern muss stets gemeinsam mit der Fähigkeit betrachtet werden, fehlerhafte Empfehlungen zurückzuweisen.
+
+\section{Verwandte Arbeiten}
+
+

@@ -1,9 +1,22 @@
-%----------------------------------------------------------------------
-\chapter{Data}
-\label{ch:data}
-%----------------------------------------------------------------------
+\begin{listing}[htbp]
+	\caption{This is an example of inline listing}
+	\label{lst:code0}
+	\begin{minted}{python}
+    x = 1
+    if x == 1:
+        # indented four spaces
+        print("x is 1.")
+    \end{minted}
+\end{listing}
 
-\Blindtext
+You can also include listings from a file directly:
+
+\begin{listing}[htbp]
+	\caption{This is an example of included listing}
+	\label{lst:code1}
+	\inputminted{python}{code/example.py}
+\end{listing}
+
 
 Data are based in the \footnote{\url{\therepository}} repository. The data is stored in the \texttt{data} directory, and the code for processing the data is stored in the \texttt{code} directory.
 
@@ -23,3 +36,10 @@ Table~\ref{tab:example} shows an example dataset that we will use for our experi
 	\caption{\ifde Beispiel-Datensatz\else Example Dataset\fi}
 	\label{tab:example}
 \end{table}
+
+\begin{figure}[ht]
+	\centering
+	\includesvg[width=0.8\textwidth]{figures/example.drawio.svg}
+	\caption{\ifde Beispielabbildung\else Example Figure\fi}
+	\label{fig:example}
+\end{figure}

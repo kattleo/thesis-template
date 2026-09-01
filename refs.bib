@@ -13,7 +13,6 @@
 	note = {arXiv:2508.07596 [cs.CV]},
 	keywords = {Computer Science - Computer Vision and Pattern Recognition},
 	pages = {11716--11725},
-	annote = {Comment: 11 pages, 3 tables, 5 figures, accepted for publicaiton in the 33rd ACM International Conference on Multimedia (MM '25), October 27-31, 2025, Dublin, Ireland},
 	file = {Preprint PDF:/Users/leo/Zotero/storage/XY99QVJI/Tariq et al. - 2025 - From Prediction to Explanation Multimodal, Explainable, and Interactive Deepfake Detection Framewor.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/YUIQ8A5L/2508.html:text/html},
 }
 
@@ -26,31 +25,6 @@
 	author = {Kim, Tatjana},
 	month = jun,
 	year = {2026},
-	annote = {BA von vorheriger Studentin
-},
-	annote = {Zusammenfassung
-
-
-Entscheidungsbegründung fehlt bei Deepfake Detection
-
-
--{\textgreater} Lösung: XAI-Methoden (GradCAM, LIME, etc.)
-
-
-Problem: Für nichttechnische Nutzer nicht zugänglich
-
-
--{\textgreater} Lösung: Human-Centered XAI (HCXAI) -{\textgreater} Erklärungen, die auf menschenzentrierten mentalen Modellen und nutzerspezifischen Anforderungen basieren.
-
-
-
-Problemstellung: State-of-the-Art Deepfake-Detektionssysteme agieren meist als Black-Box-Klassifikatoren, die lediglich Wahrscheinlichkeitsscores ausgeben, ohne deren Zustandekommen für Nicht-Experten verständlich zu begründen. Gängige XAI-Methoden (wie Grad-CAM, LIME oder SHAP) sind für Laien ohne technischen Hintergrund schwer interpretierbar.
-Methodik / System-Design: Die Arbeit stellt eine multimodale Erklärungs-Pipeline vor, basierend auf dem MIND-X-Framework. Als Klassifikator dient ein Xception-Netzwerk, das auf dem FaceForensics++ Datensatz evaluiert wurde. Das System kombiniert und vergleicht zwei komplementäre XAI-Ansätze: eine visuelle Grad-CAM-Heatmap und eine mittels LLM (Google Gemini) in natürlicher Sprache generierte Erklärung, die auf den mentalen Modellen von Nutzern zur Deepfake-Wahrnehmung basiert.
-Evaluation \& Ergebnisse: In einer Within-Subject-Nutzerstudie (N=15) wurden beide Erklärungstypen quantitativ (Likert-Skalen) und qualitativ (semi-strukturierte Interviews) evaluiert. Die Ergebnisse zeigen eine konsistente Präferenz für die LLM-basierten Texterklärungen, da reine Heatmaps ohne Kontext schwer zu deuten sind. Als zentrales qualitatives Ergebnis ging der starke Wunsch der Probanden hervor, zukünftig beide Erklärungstypen in Kombination zu nutzen.
-
-FaceForensics++
-Weit verbreitete, wissenschaftliche Datenbank und ein Standard-Benchmark-Testsystem für die Erkennung von manipulierten Gesichtsbildern und Videos (Deepfakes)
-},
 	file = {PDF:/Users/leo/Zotero/storage/F2PVA3D2/Kim - 2026 - Human-Centred Explanations for Deepfake Detection A comparison between LLM-Generated Explanations a.pdf:application/pdf},
 }
 
@@ -58,74 +32,6 @@ Weit verbreitete, wissenschaftliche Datenbank und ein Standard-Benchmark-Testsys
 	title = {Towards {Embedding} {Human}-{Centered} {Explainable} {AI} in {Deepfake} {Detection} {Pipelines} - {A} {Review} of {Intermediate} {Outputs} in {Contemporary} {Deepfake} {Detection} {Algorithms}},
 	author = {Faiz, Samim},
 	year = {2026},
-	annote = {Paper von Jakobi
-},
-	annote = {Zusammenfassung
-
-GitHub Repos auf S. 9
-
-1. Kernproblem und Zielsetzung
-Die Verbreitung von Deepfakes stellt eine erhebliche Bedrohung für das Vertrauen der Öffentlichkeit, die Sicherheit und die Integrität von Informationen dar. Obwohl automatisierte Erkennungssysteme (Deepfake-Detektoren) immer präziser auf Testdatensätzen werden, versagen sie in der realen Praxis (z. B. bei starker Komprimierung oder unbekannten Generierungsmethoden) oft. Eine rein algorithmische Erkennung reicht daher nicht aus; es wird eine effektive Zusammenarbeit zwischen Mensch und KI benötigt.
-Das Problem aktueller KI-Detektoren ist jedoch ihre Undurchsichtigkeit (Black-Box-Problem): Sie liefern meist nur einen finalen Wahrscheinlichkeitswert (z. B. „80 \% Fake“) oder grobe visuelle Heatmaps (wie Grad-CAM). Die Autoren untersuchen daher, welche internen Zwischenergebnisse (Intermediate Outputs), die während der Berechnungen einer KI ohnehin entstehen, genutzt werden können, um menschlichen Entscheidern (wie Journalisten oder Forensikern) nachvollziehbarere Beweise zu liefern.
-2. Methodik
-Die Studie ist explorativ und deskriptiv. Die Autoren haben 28 Open-Source-Codebasen etablierter und aktueller KI-Detektoren analysiert und diese im Code aufgerufen. Sie untersuchten dabei drei Hauptarchitekturen:
-
-
-CNN-basierte (Convolutional Neural Networks) Modelle
-
-
-Transformer-basierte Modelle
-
-
-Hybride Ansätze
-
-
-Die Autoren bewerten nicht die Erkennungsleistung der Modelle, sondern rein die Struktur und Existenz der internen Signale.
-3. Zentrale Erkenntnisse
-Das Papier zeigt, dass fast alle 28 untersuchten Detektoren einer ähnlichen vierstufigen Pipeline folgen: (i) Vorverarbeitung, (ii) Merkmalsextraktion, (iii) Verarbeitung/Aggregation der Zwischenergebnisse und (iv) finale Klassifizierung.
-Dabei wurden die gefundenen Zwischenergebnisse in drei Kategorien (Evidenzstatus) eingeteilt:
-
-
-Kategorie A: Entscheidungsrelevante Ausgaben (Decision-bearing): Signale, die bereits ein lokales Teilurteil über die Echtheit enthalten (z. B. die Wahrscheinlichkeit eines Augenzwinkerns, lokale Fake-Scores für Gesichtsabschnitte).
-
-
-Kategorie B: Urteilsfähige Ausgaben (Judgment-capable): Semantisch bedeutsame Daten, die visuell interpretierbar sind, aber noch kein echtes Authentizitätsurteil enthalten (z. B. extrahierte Frequenzbänder, Gesichts-Landmarks oder Audio-Video-Vektoren).
-
-
-Kategorie C: Nicht-evidentielle Ausgaben: Rein technische Berechnungszustände (z. B. Trainings-Logs, Modell-Checkpoints).
-
-
-Darüber hinaus identifizierten die Autoren vier wiederkehrende Cluster von entscheidungsrelevanten Zwischenergebnissen (Kategorie A) über die verschiedenen Modelle hinweg:
-
-
-Skalare Entscheidungswerte: Einzelne Zahlenwerte für die Manipulationswahrscheinlichkeit auf Frame- oder Gesichtsebene.
-
-
-Temporale Entscheidungssequenzen: Zeitlich geordnete Abfolgen von Werten, die zeigen, wann im Video Unstimmigkeiten auftreten (wichtig bei biologischen Mustern wie Blinken).
-
-
-Räumliche Entscheidungskarten: Zweidimensionale Masken, die visuell genau zeigen, wo im Bild eine Manipulation vermutet wird (z. B. Blending-Kanten bei Gesichts-Swaps).
-
-
-Strukturierte Entscheidungsvektoren: Mehrdimensionale Vektoren (z. B. Kapsel-Netzwerke), die verschiedene Aspekte der KI-Entscheidung parallel festhalten, bevor sie zusammengefasst werden.
-
-
-4. Das Hauptproblem: Die Kluft zur Praxis
-Die Autoren stellen fest, dass das Potenzial dieser reichen internen Signale derzeit ungenutzt bleibt:
-
-
-Keine Standardisierung: Es gibt keinerlei einheitliche Schemata oder Schnittstellen. Jedes Modell benennt und strukturiert seine Zwischenergebnisse völlig unterschiedlich (z. B. Verwirrung durch Begriffe wie „feature maps“, „attention“, „traces“).
-
-
-Reine Modellzentrierung: Die Signale sind für die interne Optimierung der KI gebaut, nicht für den Menschen. Es fehlt eine Übersetzungsebene, die diese Daten für Endnutzer verständlich aufbereitet.
-
-
-Risiko der „Scheintransparenz“ (False Transparency): Das bloße Anzeigen von Zwischenergebnissen (wie Aufmerksamkeitskarten) führt nicht automatisch zu echtem Verständnis. Es besteht das Risiko, dass Nutzer blind darauf vertrauen, obwohl visuelle Karten oft nur Korrelationen der KI und keine kausalen Beweise für Manipulationen darstellen.
-
-
-5. Fazit und Ausblick
-Das Dokument plädiert dafür, Deepfake-Detektoren in Zukunft nicht mehr als starre Black-Boxes zu betrachten, sondern als Beweismittel-generierende Pipelines. Für die Praxis fordern die Autoren die Entwicklung von standardisierten Schnittstellen und menschenzentrierten Benutzeroberflächen. Diese sollten es menschlichen Prüfern erlauben, flexibel zwischen globalen Scores, zeitlichen Abläufen und räumlichen Analysen zu wechseln, um das Vertrauen in die KI-Urteile besser kalibrieren zu können.
-},
 	file = {PDF:/Users/leo/Zotero/storage/DMH4MNXX/Faiz - 2026 - Towards Embedding Human-Centered Explainable AI in Deepfake Detection Pipelines - A Review of Interm.pdf:application/pdf},
 }
 
@@ -160,33 +66,6 @@ Das Dokument plädiert dafür, Deepfake-Detektoren in Zukunft nicht mehr als sta
 	month = mar,
 	year = {2023},
 	pages = {410--422},
-	annote = {Zusammenfassung
-
-Die letzten Jahre war es Ziel, das Vertrauen in KI bei Entscheidungen zu maximieren
-Neue Research argumentiert, dass das KI nicht maximal ausnutzt, weil:
-
-
-KI wird mehr für komplexe Aufgaben verwendet, wo sie keine Perfekten Aussagen tätigen kann
-
-
-Mensch und KI-Berater haben immer mehr das gleiche Ziel (statt vorher bspw. financial advisor vs. Kunden) -{\textgreater} “Honest Explainability” eher mgl.
-
-
-Complementary Team Performance -{\textgreater} Performance von Mensch und KI steigt (statt nur von KI wenn Mensch KI blind vertraut)
-
-
--{\textgreater} Menschen sollten in der Lage sein einzuschätzen, wann sie der KI Vertrauen können und wann nicht -{\textgreater} Angemessenes Vertrauen
-Wie misst man Appropriate Reliance?
-Derzeitige Literatur hat keine feste Messmethode (entweder binär oder Grad an Vertrauen)
--{\textgreater} Paper stellt zweidimensionale Metrik vor -{\textgreater} Appropriateness of Reliance (“Angemessenheit des Vertrauens”)
-Sich korrekterweise über AI Advise hinwegsetzen -{\textgreater} Self Reliance
-Korrekterweise AI Advise annehmen -{\textgreater} AI Reliance
-Wie beeinflussen Erklärungen AR?
-Literatur ist sich uneinig (manchmal verbessern sie sie, manchmal nicht (blindes Vertrauen))
--{\textgreater} Paper macht Hypothese, dass Erklärungen nicht nur die verfügbare Information, sondern auch das Vertrauen in sich selbst und in KI beeinflusst
-
-
-},
 	file = {Eingereichte Version:/Users/leo/Zotero/storage/CH372N2E/Schemmer et al. - 2023 - Appropriate Reliance on AI Advice Conceptualization and the Effect of Explanations.pdf:application/pdf},
 }
 
@@ -206,9 +85,6 @@ Literatur ist sich uneinig (manchmal verbessern sie sie, manchmal nicht (blindes
 	month = sep,
 	year = {2023},
 	pages = {1--33},
-	annote = {Notizen
-
-},
 	file = {Eingereichte Version:/Users/leo/Zotero/storage/CGWR33NG/Dwivedi et al. - 2023 - Explainable AI (XAI) Core Ideas, Techniques, and Solutions.pdf:application/pdf},
 }
 
@@ -228,4 +104,232 @@ Literatur ist sich uneinig (manchmal verbessern sie sie, manchmal nicht (blindes
 	year = {2025},
 	pages = {725},
 	file = {PDF:/Users/leo/Zotero/storage/I9MX77UV/Mansoor und Iliev - 2025 - Explainable AI for DeepFake Detection.pdf:application/pdf},
+}
+
+@article{al-khazraji_impact_2023,
+	title = {Impact of {Deepfake} {Technology} on {Social} {Media}: {Detection}, {Misinformation} and {Societal} {Implications}},
+	volume = {23},
+	copyright = {https://creativecommons.org/licenses/by/4.0},
+	issn = {2602-3199},
+	shorttitle = {Impact of {Deepfake} {Technology} on {Social} {Media}},
+	url = {https://epstem.net/index.php/epstem/article/view/667},
+	doi = {10.55549/epstem.1371792},
+	abstract = {Deepfake technology, which allows the manipulation and fabrication of audio, video, and images, has gained significant attention due to its potential to deceive and manipulate. As deepfakes proliferate on social media platforms, understanding their impact becomes crucial. This research investigates the detection, misinformation, and societal implications of deepfake technology on social media. Through a comprehensive literature review, the study examines the development and capabilities of deepfakes, existing detection techniques, and challenges in identifying them. The role of deepfakes in spreading misinformation and disinformation is explored, highlighting their potential consequences on public trust and social cohesion. The societal implications and ethical considerations surrounding deepfakes are examined, along with legal and policy responses. Mitigation strategies, including technological advancements and platform policies, are discussed. By shedding light on these critical aspects, this research aims to contribute to a better understanding of the impact of deepfake technology on social media and to inform future efforts in detection, prevention, and policy development.},
+	urldate = {2026-08-26},
+	journal = {The Eurasia Proceedings of Science Technology Engineering and Mathematics},
+	author = {Al-Khazraji, Samer Hussain and Saleh, Hassan Hadi and Khalid, Adil Ibrahim and Mishkhal, Israa Adnan},
+	month = oct,
+	year = {2023},
+	pages = {429--441},
+	file = {Full Text PDF:/Users/leo/Zotero/storage/JR8THYPV/Al-Khazraji et al. - 2023 - Impact of Deepfake Technology on Social Media Detection, Misinformation and Societal Implications.pdf:application/pdf},
+}
+
+@article{westerlund_emergence_2019,
+	title = {The {Emergence} of {Deepfake} {Technology}: {A} {Review}},
+	volume = {9},
+	issn = {19270321},
+	shorttitle = {The {Emergence} of {Deepfake} {Technology}},
+	url = {https://timreview.ca/article/1282},
+	doi = {10.22215/timreview/1282},
+	number = {11},
+	urldate = {2026-08-26},
+	journal = {Technology Innovation Management Review},
+	author = {Westerlund, Mika},
+	month = jan,
+	year = {2019},
+	pages = {39--52},
+	file = {Volltext:/Users/leo/Zotero/storage/E66KU6IW/Westerlund - 2019 - The Emergence of Deepfake Technology A Review.pdf:application/pdf},
+}
+
+@article{chesney_bobby_citron_danielle_deep_2019,
+	title = {Deep {Fakes}: {A} {Looming} {Challenge} for {Privacy}},
+	shorttitle = {Deep {Fakes}},
+	url = {https://lawcat.berkeley.edu/record/1136469},
+	doi = {10.15779/Z38RV0D15J},
+	urldate = {2026-09-01},
+	journal = {California Law Review},
+	author = {{Chesney, Bobby; Citron, Danielle}},
+	year = {2019},
+	file = {PDF:/Users/leo/Zotero/storage/XTI9KVWK/Chesney, Bobby\; Citron, Danielle - 2019 - Deep Fakes A Looming Challenge for Privacy.pdf:application/pdf},
+}
+
+@misc{hamalainen_digitale_2026,
+	title = {Digitale {Kriegsführung}: {So} produziert {Russland} seine {Desinformationskampagnen}},
+	url = {https://www.spiegel.de/ausland/russland-so-nutzt-moskau-deepfakes-im-kampf-gegen-die-ukraine-a-a9063feb-ef4e-4eb9-8a46-5fe016f78873},
+	author = {Hämäläinen, Janita and Miske, Jonathan},
+	month = aug,
+	year = {2026},
+}
+
+@inproceedings{tsigos_towards_2024,
+	address = {Phuket Thailand},
+	title = {Towards {Quantitative} {Evaluation} of {Explainable} {AI} {Methods} for {Deepfake} {Detection}},
+	isbn = {979-8-4007-0552-6},
+	url = {https://dl.acm.org/doi/10.1145/3643491.3660292},
+	doi = {10.1145/3643491.3660292},
+	language = {en},
+	urldate = {2026-09-01},
+	booktitle = {3rd {ACM} {International} {Workshop} on {Multimedia} {AI} against {Disinformation}},
+	publisher = {ACM},
+	author = {Tsigos, Konstantinos and Apostolidis, Evlampios and Baxevanakis, Spyridon and Papadopoulos, Symeon and Mezaris, Vasileios},
+	month = jun,
+	year = {2024},
+	pages = {37--45},
+}
+
+@misc{datta_pia_2025,
+	title = {{PIA}: {Deepfake} {Detection} {Using} {Phoneme}-{Temporal} and {Identity}-{Dynamic} {Analysis}},
+	shorttitle = {{PIA}},
+	url = {http://arxiv.org/abs/2510.14241},
+	doi = {10.48550/arXiv.2510.14241},
+	abstract = {The rise of manipulated media has made deepfakes a particularly insidious threat, involving various generative manipulations such as lip-sync modifications, face-swaps, and avatar-driven facial synthesis. Conventional detection methods, which predominantly depend on manually designed phoneme-viseme alignment thresholds, fundamental frame-level consistency checks, or a unimodal detection strategy, inadequately identify modern-day deepfakes generated by advanced generative models such as GANs, diffusion models, and neural rendering techniques. These advanced techniques generate nearly perfect individual frames yet inadvertently create minor temporal discrepancies frequently overlooked by traditional detectors. We present a novel multimodal audio-visual framework, Phoneme-Temporal and Identity-Dynamic Analysis(PIA), incorporating language, dynamic face motion, and facial identification cues to address these limitations. We utilize phoneme sequences, lip geometry data, and advanced facial identity embeddings. This integrated method significantly improves the detection of subtle deepfake alterations by identifying inconsistencies across multiple complementary modalities. Code is available at https://github.com/skrantidatta/PIA},
+	urldate = {2026-09-01},
+	publisher = {arXiv},
+	author = {Datta, Soumyya Kanti and Ranga, Tanvi and Sun, Chengzhe and Lyu, Siwei},
+	month = oct,
+	year = {2025},
+	note = {arXiv:2510.14241 [cs.CV]},
+	keywords = {Computer Science - Computer Vision and Pattern Recognition},
+	file = {Preprint PDF:/Users/leo/Zotero/storage/M77GPIPK/Datta et al. - 2025 - PIA Deepfake Detection Using Phoneme-Temporal and Identity-Dynamic Analysis.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/VTP564G2/2510.html:text/html},
+}
+
+@article{pei_deepfake_2026,
+	title = {Deepfake {Generation} and {Detection}: {A} {Benchmark} and {Survey}},
+	volume = {58},
+	issn = {0360-0300, 1557-7341},
+	shorttitle = {Deepfake {Generation} and {Detection}},
+	url = {https://dl.acm.org/doi/10.1145/3801962},
+	doi = {10.1145/3801962},
+	abstract = {Deepfake technology aims to synthesize highly realistic facial images and videos, with broad application potential in entertainment, film production, and digital human modeling. Deep learning has driven major progress in generative modeling, from VAEs and GANs to the recent rise of diffusion models. The latter have sparked a renewed wave of research through their superior generation quality. In addition to deepfake generation, corresponding detection technologies continuously evolve to regulate the potential misuse of deepfakes, such as privacy invasion and phishing attacks. This survey comprehensively reviews the latest developments in deepfake generation and detection, summarizing and analyzing current state-of-the-arts in this rapidly evolving field. First, we unify task definitions, comprehensively introduce datasets and metrics, and summarize the underlying technologies. Then, we review the development of several related sub-fields and examine four representative deepfake research fields: face swapping, face reenactment, talking-face generation, and facial attribute editing, as well as forgery detection. Subsequently, we benchmark representative methods on widely adopted datasets to provide a comprehensive and up-to-date evaluation of the most influential published works. Finally, we discuss the key challenges and outline future research directions for the field. We closely follow the latest developments in this project.},
+	language = {en},
+	number = {11},
+	urldate = {2026-09-01},
+	journal = {ACM Computing Surveys},
+	author = {Pei, Gan and Zhang, Jiangning and Hu, Menghan and Zhang, Zhenyu and Wang, Chengjie and Wu, Yunsheng and Zhai, Guangtao and Yang, Jian and Tao, Dacheng},
+	month = aug,
+	year = {2026},
+	pages = {1--41},
+	file = {PDF:/Users/leo/Zotero/storage/8ZB25AUI/Pei et al. - 2026 - Deepfake Generation and Detection A Benchmark and Survey.pdf:application/pdf},
+}
+
+@article{mirsky_creation_2022,
+	title = {The {Creation} and {Detection} of {Deepfakes}: {A} {Survey}},
+	volume = {54},
+	issn = {0360-0300, 1557-7341},
+	shorttitle = {The {Creation} and {Detection} of {Deepfakes}},
+	url = {https://dl.acm.org/doi/10.1145/3425780},
+	doi = {10.1145/3425780},
+	abstract = {Generative deep learning algorithms have progressed to a point where it is difficult to tell the difference between what is real and what is fake. In 2018, it was discovered how easy it is to use this technology for unethical and malicious applications, such as the spread of misinformation, impersonation of political leaders, and the defamation of innocent individuals. Since then, these “deepfakes” have advanced significantly.
+            In this article, we explore the creation and detection of deepfakes and provide an in-depth view as to how these architectures work. The purpose of this survey is to provide the reader with a deeper understanding of (1) how deepfakes are created and detected, (2) the current trends and advancements in this domain, (3) the shortcomings of the current defense solutions, and (4) the areas that require further research and attention.},
+	language = {en},
+	number = {1},
+	urldate = {2026-09-01},
+	journal = {ACM Computing Surveys},
+	author = {Mirsky, Yisroel and Lee, Wenke},
+	month = jan,
+	year = {2022},
+	pages = {1--41},
+	file = {Eingereichte Version:/Users/leo/Zotero/storage/WH5VVWRN/Mirsky und Lee - 2022 - The Creation and Detection of Deepfakes A Survey.pdf:application/pdf},
+}
+
+@article{momin_explainable_2025,
+	title = {Explainable deepfake detection across different modalities: {An} overview of methods and challenges},
+	volume = {163},
+	issn = {02628856},
+	shorttitle = {Explainable deepfake detection across different modalities},
+	url = {https://linkinghub.elsevier.com/retrieve/pii/S0262885625003269},
+	doi = {10.1016/j.imavis.2025.105738},
+	language = {en},
+	urldate = {2026-09-01},
+	journal = {Image and Vision Computing},
+	author = {Momin, Md Sarfaraz and Sufian, Abu and Barman, Debaditya and Leo, Marco and Distante, Cosimo and Damer, Naser},
+	month = nov,
+	year = {2025},
+	pages = {105738},
+	file = {PDF:/Users/leo/Zotero/storage/RCBRJHNL/Momin et al. - 2025 - Explainable deepfake detection across different modalities An overview of methods and challenges.pdf:application/pdf},
+}
+
+@inproceedings{ehsan_human-centered_2022,
+	address = {New Orleans LA USA},
+	title = {Human-{Centered} {Explainable} {AI} ({HCXAI}): {Beyond} {Opening} the {Black}-{Box} of {AI}},
+	copyright = {https://www.acm.org/publications/policies/copyright\_policy\#Background},
+	isbn = {978-1-4503-9156-6},
+	shorttitle = {Human-{Centered} {Explainable} {AI} ({HCXAI})},
+	url = {https://dl.acm.org/doi/10.1145/3491101.3503727},
+	doi = {10.1145/3491101.3503727},
+	language = {en},
+	urldate = {2026-09-01},
+	booktitle = {{CHI} {Conference} on {Human} {Factors} in {Computing} {Systems} {Extended} {Abstracts}},
+	publisher = {ACM},
+	author = {Ehsan, Upol and Wintersberger, Philipp and Liao, Q. Vera and Watkins, Elizabeth Anne and Manger, Carina and Daumé Iii, Hal and Riener, Andreas and Riedl, Mark O},
+	month = apr,
+	year = {2022},
+	pages = {1--7},
+	file = {PDF:/Users/leo/Zotero/storage/63RYQWTX/Ehsan et al. - 2022 - Human-Centered Explainable AI (HCXAI) Beyond Opening the Black-Box of AI.pdf:application/pdf},
+}
+
+@inproceedings{lim_why_2009,
+	address = {Boston MA USA},
+	title = {Why and why not explanations improve the intelligibility of context-aware intelligent systems},
+	isbn = {978-1-60558-246-7},
+	url = {https://dl.acm.org/doi/10.1145/1518701.1519023},
+	doi = {10.1145/1518701.1519023},
+	language = {en},
+	urldate = {2026-09-01},
+	booktitle = {Proceedings of the {SIGCHI} {Conference} on {Human} {Factors} in {Computing} {Systems}},
+	publisher = {ACM},
+	author = {Lim, Brian Y. and Dey, Anind K. and Avrahami, Daniel},
+	month = apr,
+	year = {2009},
+	pages = {2119--2128},
+	file = {PDF:/Users/leo/Zotero/storage/NFCI6YVI/Lim et al. - 2009 - Why and why not explanations improve the intelligibility of context-aware intelligent systems.pdf:application/pdf},
+}
+
+@misc{doshi-velez_towards_2017,
+	title = {Towards {A} {Rigorous} {Science} of {Interpretable} {Machine} {Learning}},
+	url = {http://arxiv.org/abs/1702.08608},
+	doi = {10.48550/arXiv.1702.08608},
+	abstract = {As machine learning systems become ubiquitous, there has been a surge of interest in interpretable machine learning: systems that provide explanation for their outputs. These explanations are often used to qualitatively assess other criteria such as safety or non-discrimination. However, despite the interest in interpretability, there is very little consensus on what interpretable machine learning is and how it should be measured. In this position paper, we first define interpretability and describe when interpretability is needed (and when it is not). Next, we suggest a taxonomy for rigorous evaluation and expose open questions towards a more rigorous science of interpretable machine learning.},
+	urldate = {2026-09-01},
+	publisher = {arXiv},
+	author = {Doshi-Velez, Finale and Kim, Been},
+	month = mar,
+	year = {2017},
+	note = {arXiv:1702.08608 [stat.ML]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Machine Learning, Statistics - Machine Learning},
+	file = {Preprint PDF:/Users/leo/Zotero/storage/8LYFZE6S/Doshi-Velez und Kim - 2017 - Towards A Rigorous Science of Interpretable Machine Learning.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/JDEHX28L/1702.html:text/html},
+}
+
+@inproceedings{bansal_does_2021,
+	address = {Yokohama Japan},
+	title = {Does the {Whole} {Exceed} its {Parts}? {The} {Effect} of {AI} {Explanations} on {Complementary} {Team} {Performance}},
+	isbn = {978-1-4503-8096-6},
+	shorttitle = {Does the {Whole} {Exceed} its {Parts}?},
+	url = {https://dl.acm.org/doi/10.1145/3411764.3445717},
+	doi = {10.1145/3411764.3445717},
+	language = {en},
+	urldate = {2026-09-01},
+	booktitle = {Proceedings of the 2021 {CHI} {Conference} on {Human} {Factors} in {Computing} {Systems}},
+	publisher = {ACM},
+	author = {Bansal, Gagan and Wu, Tongshuang and Zhou, Joyce and Fok, Raymond and Nushi, Besmira and Kamar, Ece and Ribeiro, Marco Tulio and Weld, Daniel},
+	month = may,
+	year = {2021},
+	pages = {1--16},
+	file = {Eingereichte Version:/Users/leo/Zotero/storage/5IUVW2LW/Bansal et al. - 2021 - Does the Whole Exceed its Parts The Effect of AI Explanations on Complementary Team Performance.pdf:application/pdf},
+}
+
+@misc{nguyen_how_2024,
+	title = {How {Human}-{Centered} {Explainable} {AI} {Interface} {Are} {Designed} and {Evaluated}: {A} {Systematic} {Survey}},
+	shorttitle = {How {Human}-{Centered} {Explainable} {AI} {Interface} {Are} {Designed} and {Evaluated}},
+	url = {http://arxiv.org/abs/2403.14496},
+	doi = {10.48550/arXiv.2403.14496},
+	abstract = {Despite its technological breakthroughs, eXplainable Artificial Intelligence (XAI) research has limited success in producing the \{{\textbackslash}em effective explanations\} needed by users. In order to improve XAI systems' usability, practical interpretability, and efficacy for real users, the emerging area of \{{\textbackslash}em Explainable Interfaces\} (EIs) focuses on the user interface and user experience design aspects of XAI. This paper presents a systematic survey of 53 publications to identify current trends in human-XAI interaction and promising directions for EI design and development. This is among the first systematic survey of EI research.},
+	urldate = {2026-09-01},
+	publisher = {arXiv},
+	author = {Nguyen, Thu and Canossa, Alessandro and Zhu, Jichen},
+	month = mar,
+	year = {2024},
+	note = {arXiv:2403.14496 [cs.HC]},
+	keywords = {Computer Science - Artificial Intelligence, Computer Science - Human-Computer Interaction},
+	file = {Preprint PDF:/Users/leo/Zotero/storage/N94UZC32/Nguyen et al. - 2024 - How Human-Centered Explainable AI Interface Are Designed and Evaluated A Systematic Survey.pdf:application/pdf;Snapshot:/Users/leo/Zotero/storage/TDWIJCT5/2403.html:text/html},
 }

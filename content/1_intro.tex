@@ -1,28 +1,50 @@
 %----------------------------------------------------------------------
-\chapter{Introduction}
+\chapter{Einleitung}
 \label{ch:intro}
 %----------------------------------------------------------------------
 
-You may have read about similar things in \cite{Goodliffe2007}.
-You can also write footnotes.\footnote{Footnotes will be positioned automatically.}
-You can reference acronyms. \gls{oci} prints it in longform, the second reference \gls{oci} is only the acronym.
+Während statische Bilder bereits seit langem digital manipuliert werden können, galten insbesondere Video- und Tonaufnahmen als schwer fälschbare Dokumente der Realität \cite{chesney_bobby_citron_danielle_deep_2019}.
+Mit den jüngsten Fortschritten im Bereich der generativen künstlichen Intelligenz verliert diese audiovisuelle Beweiskraft jedoch zunehmend an Gültigkeit, da neuartige Modelle die automatisierte Erstellung täuschend echter Fälschungen, sogenannter Deepfakes, ermöglichen \cite{chesney_bobby_citron_danielle_deep_2019}.
 
-\blindtext
+Diese technologische Entwicklung birgt vielversprechende Chancen für den Bildungssektor, die kreative Medienproduktion sowie medizinische Anwendungen wie die Stimmrekonstruktion \cite{chesney_bobby_citron_danielle_deep_2019}.
+Gleichzeitig wächst jedoch auch das Missbrauchspotenzial in erheblichem Maße, da frei verfügbare Werkzeuge mittlerweile auch technischen Laien die gezielte Erstellung von Fälschungen erlauben \cite{chesney_bobby_citron_danielle_deep_2019}.
+Die resultierenden Schäden sind vielfältig: Sie reichen von individueller Erpressung, Rufschädigung und nicht-einvernehmlicher Pornografie bis hin zur Manipulation von Wahlen, der Destabilisierung des öffentlichen Diskurses und dem Vertrauensverlust in gesellschaftliche Institutionen \cite{chesney_bobby_citron_danielle_deep_2019}.
+So werden derzeit beispielsweise im russischen Angriffskrieg gegen die Ukraine gezielt Deepfakes eingesetzt, um ukrainische Truppen zu demoralisieren \cite{hamalainen_digitale_2026}.
+% Ein Symptom davon ist beispielsweise das Phänomen des ,,Liar's Dividend``, bei dem durch das bloße Bewusstsein über die Existenz solcher Fälschungen selbst authentische Beweise pauschal als Deepfake diskreditiert werden \cite{chesney_bobby_citron_danielle_deep_2019}.
+Vor diesem Hintergrund gewinnen verlässliche Systeme zur Erkennung von Deepfakes eine fundamentale Bedeutung für Individuen, Gesellschaft, Recht und Journalismus \cite{chesney_bobby_citron_danielle_deep_2019,dwivedi_explainable_2023}.
+Zu diesen Systemen zählen unter anderem rechtliche Rahmenbedingungen und Haftungsregeln, regulatorische Maßnahmen durch Aufsichtsbehörden, ordnungspolitische Abwehrstrategien sowie markt- und plattformbasierte Moderationsansätze \cite{chesney_bobby_citron_danielle_deep_2019}.
 
-\blindtext
+Ein zentraler technologischer Lösungsansatz zur Bewältigung dieser Herausforderungen liegt in automatisierten Detektionsmodellen, welche auf aktuellen Deep-Learning-Architekturen aufbauen.
+Obwohl moderne Erkennungsverfahren technisch hohe Trefferquoten erreichen, verbleiben ihre internen Entscheidungsprozesse für menschliche Anwendende weitgehend undurchsichtig, da sie meist lediglich einen skalaren Klassifikationswert (z.\,B. ,,Zu 90\,\% Deepfake``) ausgeben \cite{dwivedi_explainable_2023}.
+Gleichzeitig können rein automatisierte Detektionssysteme jedoch Fehler aufweisen und sollten kritische Entscheidungen nicht autonom fällen, weshalb die Einbindung des Menschen unverzichtbar ist \cite{chesney_bobby_citron_danielle_deep_2019}.
+Außerdem können Fehlentscheidungen bei der Bewertung potenzieller Manipulationen, wie bereits disukutiert, gravierende Konsequenzen nach sich ziehen, weshalb sich sich die Deepfake-Erkennung in eine High-Stakes-Domäne einordnet, in der Erklärbarkeit von entscheidender Bedeutung ist \cite{chesney_bobby_citron_danielle_deep_2019, dwivedi_explainable_2023}.
 
-%----------------------------------------------------------------------
-\section{This is an Important Section}
-\label{sec:section}
-%----------------------------------------------------------------------
+Diese mangelnde Erklärbarkeit, gepaart mit der unvermeidbaren Fehleranfälligkeit automatisierter Systeme in sicherheitskritischen Bereichen mit hoher Entscheidungstragweite, stellt eine zentrale Herausforderung für menschliche Entscheidungsträger dar \cite{chesney_bobby_citron_danielle_deep_2019, dwivedi_explainable_2023}.
+Nutzende müssen nicht nur nachvollziehen können, auf welcher Grundlage das Modell zu einer bestimmten Klassifikation gelangt ist, sondern auch dessen situative Grenzen und potenzielle Fehlerquellen einschätzen können \cite{dwivedi_explainable_2023}.
 
-It is possible to reference glossary entries as \gls{library} and \gls{ast} as an example.
+Mit der Überwindung dieser Intransparenz befasst sich das Forschungsfeld der \gls{xai} \cite{dwivedi_explainable_2023}.
+Ziel von \gls{xai} ist es, die internen Repräsentationen und Entscheidungsmechanismen komplexer Black-Box-Modelle für den Menschen transparent, interpretierbar und überprüfbar zu machen \cite{dwivedi_explainable_2023, mansoor_explainable_2025}.
+In der aktuellen Forschung geschieht dies vorwiegend durch post-hoc Visualisierungen wie lokale Saliency- und Feature-Heatmaps \cite{dwivedi_explainable_2023, tsigos_towards_2024} sowie zunehmend durch natürlichsprachliche Erklärungen, die durch den Einsatz von \gls{llms} generiert werden \cite{kim_human-centred_2026}.
 
-\blindtext
+Bisherige \gls{xai}-Lösungen vernachlässigen dabei jedoch häufig die reichhaltigen, internen Zwischenartefakte (Intermediate Outputs), die während des Inferenzprozesses multimodaler Detektionsnetzwerke entstehen.
+Dadurch ist weitgehend unerforscht, wie die zielgerichtete Aufbereitung dieser Artefakte durch \gls{xai}-Methoden das angemessene Vertrauen (Appropriate Reliance) in das Ergebnis des Deepfake-Detektionsmodells beeinflusst.
 
-%----------------------------------------------------------------------
-\subsection{And an even more important subsection}
-\label{sec:subsection}
-%----------------------------------------------------------------------
+Deshalb beschäftigt sich diese Arbeit zentral mit der Frage:
 
-\blindtext
+\begin{quote}
+    Welche Auswirkung hat die Ausleitung multimodaler Zwischenartefakte auf Appropriate Reliance in der Deepfake-Erkennung?
+\end{quote}
+
+
+Das Hauptziel dieser Bachelorarbeit ist es deshalb zu untersuchen, wie die Aufbereitung modellinterner Zwischenartefakte des multimodalen Detektionsmodells PIA das angemessene Vertrauen (Appropriate Reliance) von Nutzenden bei der Beurteilung von Videosequenzen beeinflusst.
+Dabei werden konkret modellinterner Zwischenartefakte des multimodalen Detektionsmodells PIA ausgeleitet und den \gls{xai}-Methoden zur Verfügung gestellt, um somit zu prüfen, ob dies Nutzende besser dabei unterstützt, korrekte KI-Empfehlungen zu übernehmen und KI-Fehler eigenständig zu identifizieren.
+
+\section*{Aufbau}
+
+Kapitel \ref{ch:theory} stellt die theoretische Grundlage zu dieser Arbeit dar und behandelt die Generierung und Erkennung von Deepfakes, \gls{xai}, \gls{hcxai}, mentale Nutzermodelle, \gls{llms} als Erklärungswerkzeuge, den Detektionsalgorithmus PIA, sowie thematisch verwandte Arbeiten.
+Kapitel \ref{ch:system} beschreibt den Systementwurf und die Implementierung der Detektions- und Erklärungspipeline.
+Kapitel \ref{ch:userstudy} stellt das Design der Nutzerstudie, die Teilnehmenden sowie methodische Limitationen dar.
+Kapitel \ref{ch:results} berichtet die quantitativen und qualitativen Ergebnisse.
+Kapitel \ref{ch:discussion} diskutiert und interpretiert diese Befunde im Kontext der bestehenden Literatur.
+Kapitel \ref{ch:conclusion} fasst die Arbeit zusammen und gibt einen Ausblick auf zukünftige Forschungsrichtungen.
+

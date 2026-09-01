@@ -6,42 +6,43 @@
 \documentclass[
     ieee, % Bibliography style: ieee, wmaainf
     bachelor, % Type of thesis: master, bachelor, report
-    english, % Language: german, english
+    german, % Language: german, english
     singlepage % Cover Layout: singlepage, doublepage
 ]{ohm}
 %----------------------------------------------------------------------
 % Meta data section
 %----------------------------------------------------------------------
-\title{My very fancy thesis title}
-\author{Muster Masterstudent}
-\studentid{1234567}
+\title{Die Wirkung multimodaler Zwischenartefakte auf Appropriate Reliance in der Deepfake-Erkennung}
+\author{Leo Kattenbeck}
+\studentid{3677500}
 \date{\today}
 %----------------------------------------------------------------------
-\examiner{Prof.\,Dr.\,Max Mustermann}
-\examiner{Prof.\,Dr.\,Monica Musterfrau}
+\examiner{Prof.\,Dr.\,Timo Jakobi}
+\examiner{Prof.\,Dr.\,Patrick Harms}
 %----------------------------------------------------------------------
 % \subject{Artificial Intelligence and Specific Processor Architecture: TPUs, GPUs} % Optional for reports
 %----------------------------------------------------------------------
 % \company{Example AG} % Optional
 % \supervisor{Dr.\,rer.\,nat.\,Muster Betreuerin} % Optional, multiple supported
 %----------------------------------------------------------------------
-\keyword{Container Image}
-\keyword{Software Supply Chain Security}
+\keyword{Human-Computer Interaction}
+\keyword{Deepfake Detection}
+\keyword{Explainable Artificial Intelligence}
 %----------------------------------------------------------------------
 \repository{https://git.informatik.fh-nuernberg.de/maxmu123/thesis} % Optional
 %----------------------------------------------------------------------
-\begin{abstract}
-    \emph{Only if thesis is written in English.}
-\end{abstract}
+% \begin{abstract}
+%     \emph{Only if thesis is written in English.}
+% \end{abstract}
 %----------------------------------------------------------------------
 \begin{kurzdarstellung}
     Kurze Zusammenfassung der Arbeit, höchstens halbe Seite.
     Deutsche Fassung auch nötig, wenn die Arbeit auf Englisch angefertigt wird.
 \end{kurzdarstellung}
 %----------------------------------------------------------------------
-\begin{acknowledgements} % Optional
-    \emph{Only if you want to thank someone.}
-\end{acknowledgements}
+% \begin{acknowledgements} % Optional
+%     \emph{Only if you want to thank someone.}
+% \end{acknowledgements}
 %----------------------------------------------------------------------
 % Import glossary and acronym definitions
 %----------------------------------------------------------------------
@@ -69,11 +70,12 @@
 \mainmatter
 %----------------------------------------------------------------------
 \include{content/1_intro}
-\include{content/2_data}
-\include{content/3_method}
-\include{content/4_experiments}
-\include{content/5_outlook}
+\include{content/2_theorie}
+\include{content/3_system_design}
+\include{content/4_user_study}
+\include{content/5_results}
 \include{content/6_summary}
+\include{content/7_conclusion}
 %----------------------------------------------------------------------
 % \backmatter
 %----------------------------------------------------------------------
