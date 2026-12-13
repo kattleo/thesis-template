@@ -1,5 +1,5 @@
 %----------------------------------------------------------------------
-\chapter{Theorie}
+\chapter{Theoretische Grundlagen}
 \label{ch:theory}
 %----------------------------------------------------------------------
 
@@ -10,10 +10,10 @@ Ein Deepfake bezeichnet einen durch ein künstliches neuronales Netz erzeugten M
 Der Begriff setzt sich aus den Wörtern „Deep Learning“ und „Fake“ zusammen und verweist damit unmittelbar auf den zugrunde liegenden technischen Entstehungsprozess \cite{mirsky_creation_2022}.
 Technisch beruht die Erzeugung meist auf \glspl{gan}, bei denen ein Generator realistisch wirkende Inhalte erzeugt und ein Diskriminator versucht, diese von echten Inhalten zu unterscheiden, wodurch sich die Qualität der Fälschungen iterativ verbessert \cite{chesney_bobby_citron_danielle_deep_2019, westerlund_emergence_2019}.
 
-\subsection{Deepfake Generierung}
+\subsection{Deepfake-Generierung}
 \label{subsec:deepfake-generierung}
 
-Mirsky und Lee unterscheiden bei Deepfakes des menschlichen Gesichts und Körpers vier grundlegende Kategorien \cite{mirsky_creation_2022}:
+Grundsätzlich wird bei der Generierung von Deepfakes des menschlichen Gesichts und Körpers zwischen vier Kategorien unterschieden \cite{mirsky_creation_2022}:
 
 \begin{enumerate}
     \item \textbf{Reenactment.} Ausdruck, Mundbewegung, Blick oder Körperhaltung einer Zielperson werden durch eine Quellperson gesteuert. Besonders relevant für diese Arbeit ist das sogenannte Mouth Reenactment (Dubbing), bei dem die Mundbewegung audiogesteuert erfolgt und gezielt die zeitliche Synchronität zwischen gesprochener Sprache und Lippenbewegung manipuliert wird. Da es sich bei der Deepfake-Forschung um ein noch junges Feld ohne einheitliche Nomenklatur handelt, wird dieser Subtyp in Teilen der Literatur auch als eigenständige Kategorie unter der Bezeichnung „Talking Face Generation“ geführt \cite{pei_deepfake_2026}.
@@ -24,49 +24,52 @@ Mirsky und Lee unterscheiden bei Deepfakes des menschlichen Gesichts und Körper
 
 Da Reenactment- und Replacement-Verfahren einem Angreifer die direkte Kontrolle über die Identität einer realen Person ermöglichen, gelten sie als die gesellschaftlich relevantesten und am stärksten erforschten Kategorien \cite{mirsky_creation_2022}.
 
-\subsection{Deepfake Erkennung}
+\subsection{Deepfake-Erkennung}
 \label{subsec:deepfake-erkennung}
 
 Zur Erkennung von Deepfakes lassen sich mehrere methodische Ansätze unterscheiden \cite{mirsky_creation_2022, al-khazraji_impact_2023}:
 
 \begin{enumerate}
-    \item \textbf{Räumliche (spatial) Artefakte.} Sichtbare Übergänge an Bildgrenzen generierter Inhalte, Inkonsistenzen zum umgebenden Kontext sowie forensisch nachweisbare Spuren des generativen Modells, etwa charakteristische Frequenzmuster \cite{mirsky_creation_2022}.
-    \item \textbf{Zeitliche (temporal) Artefakte.} Unnatürliches Verhalten, physiologische Auffälligkeiten wie unregelmäßiges Blinzeln sowie Inkonsistenzen in der Synchronität zwischen Ton und Bild. Von besonderer Relevanz für diese Arbeit ist dabei die Überprüfung der zeitlichen Übereinstimmung zwischen gesprochenen Phonemen und den dazugehörigen Visemen \cite{mirsky_creation_2022}.
+    \item \textbf{Räumliche Artefakte.} Sichtbare Übergänge an Bildgrenzen generierter Inhalte, Inkonsistenzen zum umgebenden Kontext sowie forensisch nachweisbare Spuren des generativen Modells, etwa charakteristische Frequenzmuster \cite{mirsky_creation_2022}.
+    \item \textbf{Zeitliche Artefakte.} Unnatürliches Verhalten, physiologische Auffälligkeiten wie unregelmäßiges Blinzeln sowie Inkonsistenzen in der Synchronität zwischen Ton und Bild. Von besonderer Relevanz für diese Arbeit ist dabei die Überprüfung der zeitlichen Übereinstimmung zwischen gesprochenen Phonemen und den dazugehörigen Visemen \cite{mirsky_creation_2022}.
     \item \textbf{KI-basierte, ungerichtete Verfahren.} Neuronale Netze werden als Klassifikatoren oder Anomalieerkenner trainiert und extrahieren relevante Merkmale eigenständig aus den Trainingsdaten, ohne gezielt nach vordefinierten Artefakten zu suchen \cite{mirsky_creation_2022, al-khazraji_impact_2023}.
-    \item \textbf{Multimodale Ansätze.} Durch die Kombination visueller und auditiver Modalitäten, etwa mittels Gesichts- und Stimmerkennung, lässt sich die Genauigkeit der Erkennung gegenüber unimodalen Verfahren weiter erhöhen \cite{al-khazraji_impact_2023}.
+    \item \textbf{Multimodale Ansätze.} Durch die Kombination und dem Vergleich visueller und auditiver Modalitäten, etwa mittels Gesichts- und Stimmerkennung, lässt sich die Genauigkeit der Erkennung gegenüber unimodalen Verfahren weiter erhöhen \cite{al-khazraji_impact_2023}.
 \end{enumerate}
 
 Allen genannten Ansätzen ist jedoch gemein, dass sie primär einen binären oder skalaren Klassifikationswert liefern, ohne den Nutzenden nachvollziehbar zu erklären, welche konkreten Hinweise zu dieser Einschätzung geführt haben.
 
 
-\section{Explainable Artificial Intelligence (XAI)}
+\section{Explainable Artificial Intelligence}
 \label{sec:xai}
 
 \gls{xai} bezeichnet ein Forschungsfeld, das Methoden bereitstellt, um die Entscheidungen von maschinellen Lernmodellen für menschliche Anwendende nachvollziehbar zu machen \cite{dwivedi_explainable_2023}.
-Dwivedi et al. schlagen zur Einordnung der verschiedenen Erklärungsansätze eine Taxonomie entlang dreier Dimensionen vor \cite{dwivedi_explainable_2023}.
-Erstens wird zwischen White-Box- und Black-Box-Modellen unterschieden, je nachdem, ob die interne Modellstruktur für die Erklärung direkt zugänglich ist oder ob das Modell ausschließlich über sein Ein- und Ausgabeverhalten interpretiert werden kann.
-Zweitens erfolgt eine Unterscheidung zwischen modellspezifischen Verfahren, die auf eine bestimmte Modellarchitektur zugeschnitten sind, und modellagnostischen Verfahren, die unabhängig von der zugrunde liegenden Architektur anwendbar sind.
-Drittens wird zwischen globalen Erklärungen, die das gesamte Modellverhalten beschreiben, und lokalen Erklärungen unterschieden, die sich auf eine einzelne Vorhersage beziehen.
-Darüber hinaus unterscheiden Dwivedi et al. zwischen zwei Phasen, in denen \gls{xai} im maschinellen Lernprozess zum Einsatz kommt \cite{dwivedi_explainable_2023}.
-Die Understanding Phase dient Entwickelnden dazu, das Modell vor dessen Einsatz zu debuggen, relevante Merkmale zu identifizieren und Verzerrungen in den Trainingsdaten aufzudecken.
-Die Explaining Phase setzt hingegen erst nach dem Einsatz des Modells an und liefert Endnutzenden nachvollziehbare, für Entscheidungen nutzbare Erklärungen zu konkreten Modellvorhersagen.
-Da sich die vorliegende Arbeit mit der Unterstützung von Endnutzenden bei der Beurteilung von Videosequenzen befasst, liegt der Fokus auf der Explaining Phase.
-Insbesondere im Kontext der Deepfake-Erkennung gewinnt \gls{xai} zunehmend an Bedeutung, da die eingesetzten Detektionsmodelle in der Regel als Black-Box-Klassifikatoren operieren und ihre Interpretierbarkeit unmittelbaren Einfluss auf das Vertrauen und die praktische Nutzbarkeit der Systeme hat \cite{mansoor_explainable_2025}.
-
-Zur Veranschaulichung, wie sich die genannte Taxonomie in der Praxis niederschlägt, haben sich im Kontext der Deepfake-Erkennung insbesondere folgende Erklärungstechniken etabliert \cite{momin_explainable_2025}:
+Dwivedi et al. ordnen die verschiedenen Erklärungsansätze anhand dreier Dimensionen ein \cite{dwivedi_explainable_2023}:
 
 \begin{itemize}
-    \item \textbf{Grad-CAM.} Nutzt die Gradienten einer Zielklasse, um die für die Klassifikation relevantesten Bildregionen als Heatmap zu visualisieren; ein modellspezifisches, lokales Verfahren, das insbesondere bei Convolutional Neural Networks verbreitet ist.
-    \item \textbf{LIME.} Approximiert das Verhalten eines Modells lokal um eine einzelne Instanz, indem Teile der Eingabe gezielt verändert (perturbiert) und deren Einfluss auf die Vorhersage gemessen werden; modellagnostisch und lokal.
-    \item \textbf{SHAP.} Weist jedem Eingabemerkmal, etwa einzelnen Pixeln oder Frames, auf Basis der Shapley-Werte aus der kooperativen Spieltheorie einen quantifizierbaren Beitrag zur Modellentscheidung zu.
-    \item \textbf{LRP.} Propagiert Relevanzwerte vom Modelloutput rückwärts durch die einzelnen Netzwerkschichten bis zur Eingabe und identifiziert so die für die Entscheidung ausschlaggebenden Merkmale.
-    \item \textbf{Saliency Maps.} Heben die Eingabebereiche visuell hervor, die den größten Einfluss auf die Modellvorhersage haben, und dienen häufig als Oberbegriff für gradientenbasierte Visualisierungsverfahren wie Grad-CAM.
-    \item \textbf{Anchors.} Erzeugen menschenverständliche Wenn-Dann-Regeln, die hinreichende Bedingungen für eine bestimmte Modellvorhersage angeben, etwa das Vorliegen einer spezifischen Gesichtsasymmetrie als Indikator für eine Fälschung.
+    \item \textbf{White-Box vs. Black-Box:} Unterscheidung danach, ob die interne Modellstruktur direkt zugänglich ist oder das Modell nur über sein Ein- und Ausgabeverhalten interpretiert werden kann.
+    Da die in der Deepfake-Erkennung eingesetzten Detektionsmodelle in der Regel als Black-Box-Klassifikatoren operieren, sind für die vorliegende Arbeit insbesondere auf Black-Box-Modelle anwendbare Erklärungsansätze relevant.
+    \item \textbf{Modellspezifisch vs. modellagnostisch:} Unterscheidung danach, ob ein Verfahren auf eine bestimmte Modellarchitektur zugeschnitten ist oder unabhängig davon anwendbar ist.
+    \item \textbf{Global vs. lokal:} Unterscheidung danach, ob eine Erklärung das gesamte Modellverhalten beschreibt oder sich auf eine einzelne Vorhersage bezieht.
+    Da sich die vorliegende Arbeit mit der Beurteilung einzelner Videosequenzen befasst, sind vor allem lokale Erklärungen relevant.
 \end{itemize}
 
-Diese Verfahren unterscheiden sich in ihrem zugrunde liegenden Funktionsprinzip: Während Grad-CAM und Saliency Maps auf Gradienteninformationen basieren, beruhen LIME und Anchors auf der gezielten Perturbation der Eingabedaten, wohingegen SHAP und LRP die Beiträge einzelner Merkmale beziehungsweise Netzwerkschichten direkt quantifizieren \cite{momin_explainable_2025}.
+Darüber hinaus unterscheiden Dwivedi et al. zwischen der Understanding Phase, die Entwickelnden vor dem Modelleinsatz zum Debugging dient, und der Explaining Phase, die Endnutzenden nach dem Einsatz nachvollziehbare Erklärungen zu konkreten Vorhersagen liefert \cite{dwivedi_explainable_2023}.
+Da sich die vorliegende Arbeit mit der Unterstützung von Endnutzenden bei der Beurteilung von Videosequenzen befasst, liegt der Fokus auf der Explaining Phase.
+Insbesondere im Kontext der Deepfake-Erkennung gewinnt \gls{xai} zunehmend an Bedeutung, da die Interpretierbarkeit der Detektionsmodelle unmittelbaren Einfluss auf das Vertrauen und die praktische Nutzbarkeit der Systeme hat \cite{mansoor_explainable_2025}.
 
-\section{Human-Centered Explainable Artificial Intelligence (HCXAI)}
+In diesem Kontext haben sich insbesondere unter anderem folgende Erklärungstechniken etabliert \cite{momin_explainable_2025}:
+
+\begin{itemize}
+    \item \textbf{\gls{gradcam}.} Nutzt die Gradienten einer Zielklasse, um die relevantesten Bildregionen als Heatmap zu visualisieren; ein modellspezifisches, lokales Verfahren, das insbesondere bei Convolutional Neural Networks verbreitet ist.
+    \item \textbf{Saliency Maps.} Heben die Eingabebereiche visuell hervor, die den größten Einfluss auf die Modellvorhersage haben, und dienen häufig als Oberbegriff für gradientenbasierte Visualisierungsverfahren wie \gls{gradcam}.
+    \item \textbf{\gls{shap}.} Weist jedem Eingabemerkmal, etwa einzelnen Pixeln oder Frames, auf Basis der Shapley-Werte aus der kooperativen Spieltheorie einen quantifizierbaren Beitrag zur Modellentscheidung zu.
+    \item \textbf{\gls{lime}.} Approximiert das Verhalten eines Modells lokal um eine einzelne Instanz, indem Teile der Eingabe gezielt perturbiert und deren Einfluss auf die Vorhersage gemessen werden; modellagnostisch und lokal.
+\end{itemize}
+
+Während \gls{gradcam} und Saliency Maps auf Gradienteninformationen basieren, beruht \gls{lime} auf der gezielten Perturbation der Eingabedaten, wohingegen \gls{shap} den Beitrag einzelner Merkmale direkt quantifiziert \cite{momin_explainable_2025}.
+
+
+\section{Human-Centered Explainable Artificial Intelligence}
 \label{sec:hcxai}
 
 Die Forschung im Bereich \gls{hcxai} argumentiert, dass technisch korrekte Erklärungen allein nicht ausreichen, sondern an den mentalen Modellen und Bedürfnissen der jeweiligen Zielgruppe ausgerichtet sein müssen \cite{ehsan_human-centered_2022}.
@@ -98,8 +101,8 @@ Wie sich der Effekt einer solchen Erklärung auf das tatsächliche Vertrauensver
 
 Eine naheliegende Annahme in der \gls{xai}-Forschung ist, dass Erklärungen die Leistung von Mensch-KI-Teams automatisch verbessern, indem sie Nutzenden helfen, korrekte KI-Empfehlungen zu übernehmen und fehlerhafte zurückzuweisen.
 Empirisch ist dieser Zusammenhang jedoch keineswegs gesichert: Bansal et al. zeigen in einer kontrollierten Studie, dass die Bereitstellung von Erklärungen nicht zu besserer Team-Performance führte, sondern in erster Linie die Wahrscheinlichkeit erhöhte, dass Menschen eine KI-Empfehlung übernahmen, unabhängig davon, ob diese korrekt war \cite{bansal_does_2021}.
-Erklärungen können folglich ebenso gut zu blindem Vertrauen (Over-Reliance) beitragen, wie sie helfen können, situativ angemessene Entscheidungen zu treffen.
-Dieser Befund macht deutlich, dass gängige Bewertungsgrößen wie Nutzerpräferenz, wahrgenommenes Vertrauen oder reine Genauigkeit nicht ausreichen, um die Wirkung einer Erklärung auf das tatsächliche Entscheidungsverhalten zu erfassen, und motiviert ein differenzierteres Messkonzept.
+Erklärungen können folglich ebenso gut zu blindem Vertrauen beitragen, wie sie helfen können, situativ angemessene Entscheidungen zu treffen.
+Dieser Befund macht deutlich, dass oberflächliche Bewertungsgrößen wie Nutzerpräferenz oder wahrgenommenes Vertrauen nicht ausreichen, um die Wirkung einer Erklärung auf das tatsächliche Entscheidungsverhalten zu erfassen, und motiviert ein differenzierteres Messkonzept.
 
 \subsection{Complementary Team Performance}
 
@@ -133,5 +136,41 @@ Aus den verbleibenden Diskrepanzfällen berechnet sich das zweidimensionale AoR-
 \gls{ar} ist folglich kein eindimensionales, sondern ein zweidimensionales Konstrukt: Eine hohe Übernahmequote allein ist nicht mit angemessenem Vertrauen gleichzusetzen, sondern muss stets gemeinsam mit der Fähigkeit betrachtet werden, fehlerhafte Empfehlungen zurückzuweisen.
 
 \section{Verwandte Arbeiten}
+\label{sec:verwandte-arbeiten}
+
+Mehrere Arbeiten befassen sich mit angrenzenden Teilaspekten der vorliegenden Forschungsfrage, ohne sie jedoch vollständig abzudecken.
+
+\textbf{Explorative Katalogisierung von Zwischenartefakten.}
+Faiz analysiert 28 Open-Source Implementierungen aktueller Deepfake-Detektoren, darunter auch PIA, und kategorisiert deren interne Zwischenausgaben nach Evidenzstatus in entscheidungsrelevante (Kategorie A) und urteilsfähige, aber unbewertete (Kategorie B) Artefakte \cite{faiz_towards_2026}.
+Die Studie ist explizit deskriptiv und explorativ angelegt: Sie stellt fest, \emph{welche} Zwischenartefakte prinzipiell existieren, bewertet jedoch nicht empirisch, ob deren Offenlegung menschliche Entscheidungen tatsächlich verbessert.
+Faiz benennt zudem das Risiko der \emph{False Transparency}, also den Umstand, dass der bloße Zugang zu internen Modellsignalen den Eindruck von Verständnis erzeugen kann, ohne die Kalibrierung des Vertrauens tatsächlich zu verbessern \cite{faiz_towards_2026}.
+Die vorliegende Arbeit knüpft unmittelbar an diese Lücke an, indem sie die von Faiz identifizierten PIA-Artefakte erstmals empirisch mit Nutzenden testet.
+
+\textbf{Multimodale Erklärungs-Frameworks ohne kalibrierte Vertrauensmessung.}
+Tariq et al. stellen mit DF-P2E ein Framework vor, das Grad-CAM-Heatmaps, automatisch generierte Bildunterschriften und LLM-basierte narrative Erklärungen zu einer mehrschichtigen Erklärung kombiniert \cite{tariq_prediction_2025}.
+Die Evaluation beschränkt sich jedoch auf Detektionsleistung und qualitatives Nutzerfeedback; eine kontrollierte Messung von Appropriate Reliance oder ein Vergleich unterschiedlich reichhaltiger Erklärungsbedingungen erfolgt nicht \cite{tariq_prediction_2025}.
+
+\textbf{Rein computationale Evaluation von Erklärungsmethoden.}
+Tsigos et al. entwickeln ein Framework zur quantitativen Bewertung visueller Erklärungsmethoden (u.\,a. Grad-CAM, LIME, SHAP) für die Deepfake-Erkennung, indem sie mittels adversarieller Perturbation prüfen, wie gut die von einer Methode hervorgehobenen Bildregionen tatsächlich entscheidungsrelevant sind \cite{tsigos_towards_2024}.
+Diese Evaluation ist rein modellseitig und schließt keine menschlichen Probandinnen und Probanden ein, wodurch sie keine Aussage über die Wirkung auf tatsächliches Nutzendenverhalten erlaubt \cite{tsigos_towards_2024}.
+
+\textbf{Reliance-Forschung ohne Variation der Erklärungsform.}
+Zhou et al. untersuchen in einem Online-Experiment mit 400 Teilnehmenden, wie sich variierende KI-Performanz und wahrgenommenes Risiko auf das Vertrauen und die Abhängigkeit von einem Deepfake-Detektionssystem auswirken \cite{zhou_effect_2025}.
+Die unabhängige Variable ist dort jedoch die Modellgüte beziehungsweise das wahrgenommene Risiko, nicht die Form oder der Detailgrad der bereitgestellten Erklärung, sodass der Einfluss unterschiedlich aufbereiteter Zwischenartefakte auf das Vertrauensverhalten unbeantwortet bleibt.
+
+\textbf{Artefaktbasierte Signale als Alternative zu textuellen Erklärungen.}
+Die dieser Arbeit strukturell am nächsten liegende Untersuchung stammt von Fosco et al. und Josephs et al., die algorithmisch identifizierte visuelle Artefakte in Deepfake-Videos gezielt verstärken, um sie für Menschen sichtbarer zu machen \cite{fosco_deepfake_2022, josephs_artifact_2023}.
+In einer kontrollierten Studie zeigen Josephs et al., dass Probandinnen und Probanden ihre Einschätzung nach einem derart verstärkten visuellen Hinweis häufiger revidierten als nach einem rein textbasierten Hinweis, und dass ihr abschließendes Vertrauen in die eigene Entscheidung dabei ebenfalls anstieg \cite{josephs_artifact_2023}.
+Ihr Studiendesign umfasst jedoch ausschließlich tatsächlich manipulierte Videos; Fälle, in denen die KI ein Video fälschlicherweise als manipuliert einstuft, werden nicht betrachtet.
+Damit lässt sich zwar eine Aussage über die Überwindung von Under-Reliance treffen, nicht jedoch darüber, ob dieselben Artefakt-Hinweise auch vor Over-Reliance auf fehlerhafte KI-Urteile schützen — eine Frage, die sich nur mit einem zweiseitigen Messmodell wie dem AoR-Framework beantworten lässt.
+
+\textbf{Direkte Vorarbeit.}
+Die unmittelbarste Vorarbeit stellt Kim dar, die LLM-generierte Texterklärungen mit Grad-CAM-Heatmaps in einer Nutzerstudie mit N=15 Teilnehmenden vergleicht \cite{kim_human-centred_2026}.
+Die Studie misst jedoch Präferenz, Verständlichkeit und wahrgenommenes Vertrauen anstelle von Appropriate Reliance, und die verwendeten Erklärungen basieren nicht auf modellinternen Zwischenartefakten, sondern auf Grad-CAM-Heatmaps einzelner Frames sowie generischen LLM-Zusammenfassungen.
+Der von Kim unaufgefordert geäußerte Wunsch der Teilnehmenden nach einer Kombination beider Erklärungsformen bleibt ebenfalls unbeantwortet, da ihr Studiendesign eine solche Kombination nicht vorsah \cite{kim_human-centred_2026}.
+
+\textbf{Zusammenfassend} existiert nach aktuellem Kenntnisstand keine Arbeit, die (1) modellinterne, multimodale Zwischenartefakte eines Detektionsmodells wie PIA, (2) deren Aufbereitung sowohl als interaktive Visualisierung als auch als LLM-Kontext, und (3) deren Wirkung auf Appropriate Reliance nach dem zweiseitigen AoR-Messmodell gemeinsam untersucht.
+Während Josephs et al. zeigen, dass artefaktbasierte Signale textuelle Hinweise bei der Überwindung von Under-Reliance übertreffen können, bleibt offen, ob dieser Effekt auch die Widerstandsfähigkeit gegenüber fehlerhaften KI-Urteilen verbessert oder ob er, im Sinne der von Faiz beschriebenen False Transparency, lediglich unreflektierte Zustimmung erhöht.
+Die vorliegende Arbeit schließt damit sowohl die von Faiz explizit benannte Forschungslücke als auch die von Kim aufgeworfene, aber unbeantwortet gebliebene Frage nach dem Mehrwert kombinierter Erklärungsmodalitäten.
 
 

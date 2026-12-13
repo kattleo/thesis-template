@@ -3,43 +3,37 @@
 \label{ch:intro}
 %----------------------------------------------------------------------
 
-Während statische Bilder bereits seit langem digital manipuliert werden können, galten insbesondere Video- und Tonaufnahmen als schwer fälschbare Dokumente der Realität \cite{chesney_bobby_citron_danielle_deep_2019}.
-Mit den jüngsten Fortschritten im Bereich der generativen künstlichen Intelligenz verliert diese audiovisuelle Beweiskraft jedoch zunehmend an Gültigkeit, da neuartige Modelle die automatisierte Erstellung täuschend echter Fälschungen, sogenannter Deepfakes, ermöglichen \cite{chesney_bobby_citron_danielle_deep_2019}.
+Während statische Bilder bereits seit langem digital manipuliert werden können, galten Video- und Tonaufnahmen als schwer fälschbare Abbildungen der Realität \cite{chesney_bobby_citron_danielle_deep_2019}.
+Mit den jüngsten Fortschritten im Bereich der generativen künstlichen Intelligenz verliert diese audiovisuelle Beweiskraft jedoch zunehmend an Aussagekraft, da neuartige Modelle die automatisierte Erstellung täuschend echter Fälschungen, sogenannter Deepfakes, ermöglichen \cite{chesney_bobby_citron_danielle_deep_2019}.
 
-Diese technologische Entwicklung birgt vielversprechende Chancen für den Bildungssektor, die kreative Medienproduktion sowie medizinische Anwendungen wie die Stimmrekonstruktion \cite{chesney_bobby_citron_danielle_deep_2019}.
+Diese technologische Entwicklung birgt vielversprechende Chancen, beispielsweise für den Bildungssektor, in der Medienproduktion oder für medizinische Anwendungen wie der Stimmrekonstruktion \cite{chesney_bobby_citron_danielle_deep_2019}.
 Gleichzeitig wächst jedoch auch das Missbrauchspotenzial in erheblichem Maße, da frei verfügbare Werkzeuge mittlerweile auch technischen Laien die gezielte Erstellung von Fälschungen erlauben \cite{chesney_bobby_citron_danielle_deep_2019}.
 Die resultierenden Schäden sind vielfältig: Sie reichen von individueller Erpressung, Rufschädigung und nicht-einvernehmlicher Pornografie bis hin zur Manipulation von Wahlen, der Destabilisierung des öffentlichen Diskurses und dem Vertrauensverlust in gesellschaftliche Institutionen \cite{chesney_bobby_citron_danielle_deep_2019}.
 So werden derzeit beispielsweise im russischen Angriffskrieg gegen die Ukraine gezielt Deepfakes eingesetzt, um ukrainische Truppen zu demoralisieren \cite{hamalainen_digitale_2026}.
-% Ein Symptom davon ist beispielsweise das Phänomen des ,,Liar's Dividend``, bei dem durch das bloße Bewusstsein über die Existenz solcher Fälschungen selbst authentische Beweise pauschal als Deepfake diskreditiert werden \cite{chesney_bobby_citron_danielle_deep_2019}.
 Vor diesem Hintergrund gewinnen verlässliche Systeme zur Erkennung von Deepfakes eine fundamentale Bedeutung für Individuen, Gesellschaft, Recht und Journalismus \cite{chesney_bobby_citron_danielle_deep_2019,dwivedi_explainable_2023}.
-Zu diesen Systemen zählen unter anderem rechtliche Rahmenbedingungen und Haftungsregeln, regulatorische Maßnahmen durch Aufsichtsbehörden, ordnungspolitische Abwehrstrategien sowie markt- und plattformbasierte Moderationsansätze \cite{chesney_bobby_citron_danielle_deep_2019}.
 
-Ein zentraler technologischer Lösungsansatz zur Bewältigung dieser Herausforderungen liegt in automatisierten Detektionsmodellen, welche auf aktuellen Deep-Learning-Architekturen aufbauen.
-Obwohl moderne Erkennungsverfahren technisch hohe Trefferquoten erreichen, verbleiben ihre internen Entscheidungsprozesse für menschliche Anwendende weitgehend undurchsichtig, da sie meist lediglich einen skalaren Klassifikationswert (z.\,B. ,,Zu 90\,\% Deepfake``) ausgeben \cite{dwivedi_explainable_2023}.
-Gleichzeitig können rein automatisierte Detektionssysteme jedoch Fehler aufweisen und sollten kritische Entscheidungen nicht autonom fällen, weshalb die Einbindung des Menschen unverzichtbar ist \cite{chesney_bobby_citron_danielle_deep_2019}.
-Außerdem können Fehlentscheidungen bei der Bewertung potenzieller Manipulationen, wie bereits disukutiert, gravierende Konsequenzen nach sich ziehen, weshalb sich sich die Deepfake-Erkennung in eine High-Stakes-Domäne einordnet, in der Erklärbarkeit von entscheidender Bedeutung ist \cite{chesney_bobby_citron_danielle_deep_2019, dwivedi_explainable_2023}.
+Ein zentraler technologischer Lösungsansatz zur Bewältigung dieser Herausforderungen liegt in automatisierten Deepfake-Detektionsmodellen, welche auf aktuellen Deep-Learning-Architekturen aufbauen.
+Obwohl diese technisch hohe Trefferquoten erreichen, verbleiben ihre internen Entscheidungsprozesse für menschliche Anwendende weitgehend undurchsichtig, da sie oft lediglich einen skalaren Klassifikationswert (z.\,B. \enquote{Zu 90\,\% Deepfake}) ausgeben \cite{dwivedi_explainable_2023}.
+Gleichzeitig sind rein automatisierte Detektionssysteme nicht perfekt und sollten kritische Entscheidungen nicht autonom fällen, weshalb die Einbindung des Menschen unverzichtbar ist \cite{chesney_bobby_citron_danielle_deep_2019}.
+Außerdem können Fehlentscheidungen bei der Bewertung potenzieller Manipulationen, wie bereits diskutiert, gravierende Konsequenzen nach sich ziehen, weshalb sich sich die Deepfake-Erkennung in eine High-Stakes-Domäne einordnet, in der Erklärbarkeit von entscheidender Bedeutung ist \cite{chesney_bobby_citron_danielle_deep_2019, dwivedi_explainable_2023}.
 
 Diese mangelnde Erklärbarkeit, gepaart mit der unvermeidbaren Fehleranfälligkeit automatisierter Systeme in sicherheitskritischen Bereichen mit hoher Entscheidungstragweite, stellt eine zentrale Herausforderung für menschliche Entscheidungsträger dar \cite{chesney_bobby_citron_danielle_deep_2019, dwivedi_explainable_2023}.
 Nutzende müssen nicht nur nachvollziehen können, auf welcher Grundlage das Modell zu einer bestimmten Klassifikation gelangt ist, sondern auch dessen situative Grenzen und potenzielle Fehlerquellen einschätzen können \cite{dwivedi_explainable_2023}.
 
 Mit der Überwindung dieser Intransparenz befasst sich das Forschungsfeld der \gls{xai} \cite{dwivedi_explainable_2023}.
-Ziel von \gls{xai} ist es, die internen Repräsentationen und Entscheidungsmechanismen komplexer Black-Box-Modelle für den Menschen transparent, interpretierbar und überprüfbar zu machen \cite{dwivedi_explainable_2023, mansoor_explainable_2025}.
-In der aktuellen Forschung geschieht dies vorwiegend durch post-hoc Visualisierungen wie lokale Saliency- und Feature-Heatmaps \cite{dwivedi_explainable_2023, tsigos_towards_2024} sowie zunehmend durch natürlichsprachliche Erklärungen, die durch den Einsatz von \gls{llms} generiert werden \cite{kim_human-centred_2026}.
+Ziel von \gls{xai} ist es, die internen Repräsentationen und Entscheidungsmechanismen komplexer KI-Modelle für den Menschen transparent, interpretierbar und überprüfbar zu machen \cite{dwivedi_explainable_2023, mansoor_explainable_2025}. Bisherige \gls{xai}-Lösungen vernachlässigen dabei jedoch häufig die reichhaltigen, internen Zwischenartefakte, die während des Inferenzprozesses multimodaler Detektionsnetzwerke entstehen.
+Dadurch ist weitgehend unerforscht, wie die zielgerichtete Aufbereitung dieser Artefakte durch \gls{xai}-Methoden das Vertrauen in das Ergebnis des Deepfake-Detektionsmodells beeinflusst.
 
-Bisherige \gls{xai}-Lösungen vernachlässigen dabei jedoch häufig die reichhaltigen, internen Zwischenartefakte (Intermediate Outputs), die während des Inferenzprozesses multimodaler Detektionsnetzwerke entstehen.
-Dadurch ist weitgehend unerforscht, wie die zielgerichtete Aufbereitung dieser Artefakte durch \gls{xai}-Methoden das angemessene Vertrauen (Appropriate Reliance) in das Ergebnis des Deepfake-Detektionsmodells beeinflusst.
-
-Deshalb beschäftigt sich diese Arbeit zentral mit der Frage:
+Deshalb beschäftigt sich die vorliegende Arbeit zentral mit der Frage:
 
 \begin{quote}
-    Welche Auswirkung hat die Ausleitung multimodaler Zwischenartefakte auf Appropriate Reliance in der Deepfake-Erkennung?
+    \enquote{Welche Auswirkung hat die Ausleitung multimodaler Zwischenartefakte auf Appropriate Reliance in der Deepfake-Erkennung?}
 \end{quote}
 
 
-Das Hauptziel dieser Bachelorarbeit ist es deshalb zu untersuchen, wie die Aufbereitung modellinterner Zwischenartefakte des multimodalen Detektionsmodells PIA das angemessene Vertrauen (Appropriate Reliance) von Nutzenden bei der Beurteilung von Videosequenzen beeinflusst.
-Dabei werden konkret modellinterner Zwischenartefakte des multimodalen Detektionsmodells PIA ausgeleitet und den \gls{xai}-Methoden zur Verfügung gestellt, um somit zu prüfen, ob dies Nutzende besser dabei unterstützt, korrekte KI-Empfehlungen zu übernehmen und KI-Fehler eigenständig zu identifizieren.
+Um diese Frage zu untersuchen, werden konkret modellinterne Zwischenartefakte des multimodalen Detektionsmodells PIA ausgeleitet und \gls{xai}-Methoden zur Verfügung gestellt, um zu prüfen, ob dies die Nutzenden besser dabei unterstützt, korrekte KI-Empfehlungen zu übernehmen und KI-Fehler eigenständig zu identifizieren.
 
-\section*{Aufbau}
+\section*{Aufbau der Arbeit}
 
 Kapitel \ref{ch:theory} stellt die theoretische Grundlage zu dieser Arbeit dar und behandelt die Generierung und Erkennung von Deepfakes, \gls{xai}, \gls{hcxai}, mentale Nutzermodelle, \gls{llms} als Erklärungswerkzeuge, den Detektionsalgorithmus PIA, sowie thematisch verwandte Arbeiten.
 Kapitel \ref{ch:system} beschreibt den Systementwurf und die Implementierung der Detektions- und Erklärungspipeline.

@@ -68,6 +68,7 @@
 \RequirePackage{blindtext}
 \RequirePackage{svg}
 \RequirePackage{caption}
+\RequirePackage{csquotes}
 %----------------------------------------------------------------------
 % Useable Commands
 %----------------------------------------------------------------------
